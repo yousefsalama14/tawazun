@@ -8930,6 +8930,11 @@ html body .seg.sub button[aria-pressed="true"]{background:var(--ink) !important;
 .tzs-info b{display:block;font-size:15px;margin-bottom:2px}.tzs-info span{font-size:13px;color:var(--muted);line-height:1.6}
 html body .bn[aria-selected="true"] svg,html body .bn[aria-selected="true"] svg *{color:var(--ink) !important;fill:currentColor}
 html body .bn[aria-selected="true"] svg.tz-o,html body .bn[aria-selected="true"] svg.tz-o *{fill:none}
+
+/* welcome dialog: taller, nothing peeking under the sticky button, clear "more below" fade */
+html body .dlg-backdrop,html body .dlg-backdrop.mid,html body .dlg-backdrop.top{padding-top:calc(env(safe-area-inset-top,0px) + 10px) !important;box-sizing:border-box}
+html body .dlg-backdrop .dlg{max-height:100% !important;box-sizing:border-box !important}
+html body .dlg-go{box-shadow:0 -14px 14px 6px var(--surface),0 60px 0 24px var(--surface) !important}
 </style><script>(function(){var d=document,H=d.documentElement;
 function onReady(f){if(d.readyState!=='loading')f();else d.addEventListener('DOMContentLoaded',f)}
 onReady(function(){

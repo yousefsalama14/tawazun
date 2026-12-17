@@ -18,16 +18,30 @@ window.claude={use:function(n){return window.__fbReady.then(function(f){return f
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})})}
 </script>
 <style>
-#authov{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:24px;background:var(--bg,#F7F9F9);color:var(--ink,#111);font-family:Cairo,Tajawal,-apple-system,sans-serif;direction:rtl}
+#authov{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));background:var(--bg,#F2F2F4);color:var(--ink,#111);font-family:Cairo,Tajawal,-apple-system,sans-serif;direction:rtl;overflow-y:auto}
 #authov.on{display:flex}
-#authov .box{width:100%;max-width:340px;text-align:center}
-#authov h1{font-size:26px;margin:0 0 6px}
-#authov p{margin:0 0 18px;opacity:.7;font-size:14px;line-height:1.6}
-#authov button,#authov input{font:inherit;width:100%;box-sizing:border-box;border-radius:14px;min-height:48px;margin-bottom:10px}
-#authov input{border:1px solid var(--line,#ccc);padding:0 14px;background:var(--surface,#fff);color:inherit;direction:ltr;text-align:left}
-#authov .pri{border:0;background:var(--btn,#B5201F);color:var(--on-btn,#fff);font-weight:700}
-#authov .sec{border:0;background:var(--track,#E6E8EB);color:inherit}
-#authov .err{color:#c0392b;font-size:13px;min-height:18px;margin:4px 0 8px}
+#authov .abox{width:100%;max-width:360px;margin:auto;text-align:right}
+#authov .logo{display:block;width:76px;height:76px;border-radius:19px;margin:0 auto 16px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#authov h1{font-size:30px;line-height:1.2;margin:0 0 8px;text-align:center}
+#authov .sub{margin:0 0 26px;color:var(--muted,#6b6b70);font-size:14px;line-height:1.7;text-align:center}
+#authov button,#authov input{font:inherit;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+#authov .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;border-radius:14px;border:1px solid var(--line,#d8d8dc);background:var(--surface,#fff);color:inherit;font-weight:700;font-size:15px;cursor:pointer}
+#authov .gbtn svg{width:20px;height:20px;flex:none}
+#authov .or{display:flex;align-items:center;gap:12px;margin:20px 0 16px;color:var(--muted,#6b6b70);font-size:13px}
+#authov .or:before,#authov .or:after{content:"";flex:1;height:1px;background:var(--line,#d8d8dc)}
+#authov label{display:block;font-size:13px;font-weight:700;margin:0 2px 6px;color:var(--muted,#6b6b70)}
+#authov input{display:block;width:100%;min-height:52px;padding:0 14px;border-radius:14px;border:1px solid var(--line,#d8d8dc);background:var(--surface,#fff);color:inherit;direction:rtl;text-align:right;font-size:16px;margin-bottom:14px;outline:none}
+#authov input::placeholder{color:var(--muted,#9a9aa0);opacity:.8}
+#authov input:focus{border-color:var(--btn,#B5201F);box-shadow:0 0 0 3px rgba(181,32,31,.18)}
+#authov .pw{position:relative}
+#authov .pw input{padding-inline-end:52px}
+#authov .eye{position:absolute;inset-inline-end:4px;top:0;height:52px;width:48px;border:0;background:transparent;color:var(--muted,#6b6b70);font-size:13px;font-weight:700;cursor:pointer}
+#authov .pri{display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--btn,#B5201F);color:var(--on-btn,#fff);font-weight:800;font-size:16px;cursor:pointer;margin-top:2px}
+#authov .gbtn:active,#authov .pri:active{opacity:.75}
+#authov .lnk{display:block;width:100%;border:0;background:transparent;color:var(--muted,#6b6b70);font-size:13.5px;min-height:44px;cursor:pointer}
+#authov .lnk b{color:var(--btn,#B5201F)}
+#authov .err{color:#c0392b;font-size:13.5px;min-height:20px;margin:2px 0 6px;text-align:center}
+#authov .err.ok{color:#2e8b57}
 .bkcard{margin:20px 16px 28px;padding:16px;border-radius:18px;background:var(--surface,#fff);border:1px solid var(--line,#ddd);color:var(--ink,#111);direction:rtl}
 .bkcard h3{margin:0 0 4px;font-size:16px}.bkcard p{margin:0 0 12px;font-size:13px;opacity:.7;line-height:1.6}
 .bkcard .row{display:flex;gap:8px;flex-wrap:wrap}
@@ -8678,16 +8692,23 @@ G[2].forEach(function(it){var pane=g(it[0]);d.querySelectorAll('.bd-mini [data-b
 sync();
 var BI={strength:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',neck:'<circle cx="12" cy="6.5" r="3.5"/><path d="M10 10v3M14 10v3M4 21c0-4 3.5-7 8-7s8 3 8 7"/>',cycle:'<circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17L9 9h6l3.5 8M9 9l3.5 8M13 5.5h3"/>',move:'<circle cx="13" cy="4" r="2"/><path d="M10 21l2.5-6.5L9.5 12l1.5-5 3.5 3 3 1M9.5 12L7 15.5"/>'};
 d.querySelectorAll('.bd-mini [data-bd]').forEach(function(b){if(b.querySelector('.seg-ic'))return;var p=BI[b.getAttribute('data-bd')];if(!p)return;var s=d.createElement('span');s.className='seg-ic';s.setAttribute('aria-hidden','true');s.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';b.insertBefore(s,b.firstChild)});
-})();</script><div id="authov" role="dialog" aria-modal="true"><div class="box">
-<h1>توازن</h1><p>سجّل دخولك مرة واحدة، وبعدها بيشتغل من غير نت وبياناتك بتتزامن لوحدها.</p>
-<button class="pri" id="auGoogle" type="button">دخول بحساب Google</button>
-<input id="auMail" type="email" placeholder="الإيميل" autocomplete="username">
-<input id="auPass" type="password" placeholder="كلمة السر" autocomplete="current-password">
-<button class="sec" id="auMailGo" type="button">دخول بالإيميل</button>
-<button class="sec" id="auMailNew" type="button">إنشاء حساب بالإيميل</button>
-<div class="err" id="auErr"></div></div></div><script type="module">
+})();</script><div id="authov" role="dialog" aria-modal="true"><div class="abox">
+<img class="logo" src="./icon-192.png" alt="">
+<h1>توازن</h1><p class="sub">سجّل دخولك مرة واحدة، وبعدها بيشتغل من غير نت وبياناتك بتتزامن لوحدها.</p>
+<button class="gbtn" id="auGoogle" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg><span>الدخول بحساب Google</span></button>
+<div class="or">أو بالإيميل</div>
+<label for="auMail">الإيميل</label>
+<input id="auMail" type="email" dir="rtl" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="name@example.com" autocomplete="username">
+<label for="auPass">كلمة السر</label>
+<div class="pw"><input id="auPass" type="password" dir="rtl" placeholder="••••••••" autocomplete="current-password"><button class="eye" id="auEye" type="button" aria-label="إظهار كلمة السر">إظهار</button></div>
+<div class="err" id="auErr" role="alert"></div>
+<button class="pri" id="auMailGo" type="button">دخول</button>
+<button class="lnk" id="auForgot" type="button">نسيت كلمة السر؟</button>
+<button class="lnk" id="auMailNew" type="button">معندكش حساب؟ <b>إنشاء حساب جديد</b></button>
+</div></div>
+<script>document.getElementById('auEye').onclick=function(){var i=document.getElementById('auPass'),h=i.type==='password';i.type=h?'text':'password';this.textContent=h?'إخفاء':'إظهار'}</script><script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc,collection,onSnapshot,setDoc,getDoc,getDocs,deleteDoc,writeBatch} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 // Firebase web config (public by design; access is protected by Firestore rules + Google sign-in)
 window.FIREBASE_CONFIG = {
@@ -8703,9 +8724,10 @@ var app=initializeApp(window.FIREBASE_CONFIG);
 var auth=getAuth(app);
 var fs=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()}),ignoreUndefinedProperties:true});
 var ov=document.getElementById('authov'),err=document.getElementById('auErr');
-function showErr(e){err.textContent=({'auth/invalid-credential':'الإيميل أو كلمة السر غلط','auth/wrong-password':'كلمة السر غلط','auth/user-not-found':'مفيش حساب بالإيميل ده','auth/email-already-in-use':'الإيميل ده مسجّل قبل كده','auth/weak-password':'كلمة السر ضعيفة (6 حروف على الأقل)','auth/network-request-failed':'مفيش نت دلوقتي','auth/popup-closed-by-user':'اتقفلت نافذة الدخول','auth/popup-blocked':'المتصفح قفل نافذة الدخول'})[e&&e.code]||('مشكلة في الدخول: '+(e&&e.code||e));}
+function showErr(e){err.className='err';err.textContent=({'auth/invalid-credential':'الإيميل أو كلمة السر غلط','auth/wrong-password':'كلمة السر غلط','auth/user-not-found':'مفيش حساب بالإيميل ده','auth/email-already-in-use':'الإيميل ده مسجّل قبل كده','auth/weak-password':'كلمة السر ضعيفة (6 حروف على الأقل)','auth/network-request-failed':'مفيش نت دلوقتي','auth/popup-closed-by-user':'اتقفلت نافذة الدخول','auth/popup-blocked':'المتصفح قفل نافذة الدخول'})[e&&e.code]||('مشكلة في الدخول: '+(e&&e.code||e));}
 document.getElementById('auGoogle').onclick=function(){err.textContent='';signInWithPopup(auth,new GoogleAuthProvider()).catch(showErr)};
 document.getElementById('auMailGo').onclick=function(){err.textContent='';signInWithEmailAndPassword(auth,document.getElementById('auMail').value.trim(),document.getElementById('auPass').value).catch(showErr)};
+document.getElementById('auForgot').onclick=function(){var m=document.getElementById('auMail').value.trim();err.className='err';if(!m){err.textContent='اكتب الإيميل الأول';return}sendPasswordResetEmail(auth,m).then(function(){err.className='err ok';err.textContent='بعتنالك لينك تغيير كلمة السر على الإيميل'}).catch(showErr)};
 document.getElementById('auMailNew').onclick=function(){err.textContent='';createUserWithEmailAndPassword(auth,document.getElementById('auMail').value.trim(),document.getElementById('auPass').value).catch(showErr)};
 
 var userP=new Promise(function(res){var first=true;onAuthStateChanged(auth,function(u){ov.classList.toggle('on',!u);if(u){window.__tzUser=u;if(first){first=false;res(u)}renderBackup();}else if(first){/* wait */}})});

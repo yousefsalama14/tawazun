@@ -1638,6 +1638,7 @@ border-radius:28px;box-shadow:0 10px 28px rgba(15,15,17,.18)}
 #now-btn{background:var(--go) !important;color:#fff !important;border:0 !important;box-shadow:0 6px 16px rgba(181,32,31,.28)}
 #now-btn .nb-k{color:rgba(255,255,255,.82) !important}
 #now-btn b{color:#fff !important}
+#sl-manual .more-b{padding-inline:12px}.sl-form{display:flex;flex-direction:column;gap:10px;min-width:0}.sl-form label{display:flex;flex-direction:column;gap:4px;min-width:0}.sl-form input{box-sizing:border-box;width:100%;max-width:100%;min-width:0;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 #sl-manual>summary{display:flex;align-items:center;justify-content:center;min-height:48px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);font-weight:700;color:var(--ink);cursor:pointer}
 .seg.mini,.seg.sub,.seg{scroll-snap-type:x proximity}
 .seg>button{scroll-snap-align:center}
@@ -1691,6 +1692,9 @@ border-radius:28px;box-shadow:0 10px 28px rgba(15,15,17,.18)}
 
 .fs-warn{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:var(--red-soft);border-inline-start:4px solid var(--red);font-size:.9rem;line-height:1.5}
 .est.unh{background:var(--red-soft);font-weight:700;margin-inline-end:6px}
+.fs-manual{display:flex;flex-direction:column;gap:8px;margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:14px}.fs-manual b{font-size:.92rem}.fs-row2{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
+.est.unh.soft{background:#FBEBDB;color:#9A5217}
+.fs-warn.soft{background:#FBEBDB;color:#9A5217}
 
 .pr4.qdone .pr4-mark{color:var(--gold);border:1.5px dashed var(--gold);padding:2px 6px}
 
@@ -1958,7 +1962,8 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
         <ul class="list dots plain">
           <li><span class="dot"></span><span><b>يوم البيت:</b> الفطار حوالي 7:30، والغدا بعد الظهر، ووجبة العشا بعد العشاء، أو بعد التمرين على طول. وآخر أكل قبل النوم بساعتين، ويوم التمرين بساعة ونص.</span></li>
           <li><span class="dot"></span><span><b>يوم المكتب:</b> الفطار 6 قبل ما تنزل، وغدا خفيف معاك في الشغل بعد الظهر، والوجبة الكبيرة (العشا) بعد ما توصل وتصلي، من 7 لـ 7:30.</span></li>
-          <li><span class="dot"></span><span><b>الجمعة والسبت:</b> سناك خفيف 7:30 قبل العجلة، والفطار بعدها حوالي 9، والغدا بعد الجمعة أو الظهر، ووجبة العشا بعد العشاء.</span></li>
+          <li><span class="dot"></span><span><b>السبت:</b> سناك خفيف 7:30 قبل العجلة، والفطار بعدها حوالي 9، والغدا بعد الظهر، ووجبة العشا بعد العشاء.</span></li>
+          <li><span class="dot"></span><span><b>الجمعة:</b> من غير عجلة. سناك خفيف 7:30، والفطار حوالي 10، والغدا بعد الجمعة، ووجبة العشا بعد العشاء.</span></li>
         </ul>
       </div></details>
 
@@ -2059,39 +2064,39 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
           <button type="button" id="t-high" data-seg-group="tier" data-seg-value="high" aria-pressed="false">غالي</button>
         </div>
         <ul class="cats card" data-pane-group="tier" data-pane-value="cheap">
-          <li><span class="cat">بروتين</span><div class="chipset"><span>بيض</span><span>جبنة قريش</span><span>لبن</span><span>زبادي بلدي</span><span>كبدة فراخ</span><span>سردين معلّب</span></div></li>
-          <li><span class="cat">بقوليات</span><div class="chipset"><span>فول مدمس</span><span>عدس</span><span>حمص</span><span>فاصوليا بيضا</span><span>لوبيا</span></div></li>
-          <li><span class="cat">نشويات</span><div class="chipset"><span>عيش بلدي</span><span>رز</span><span>مكرونة</span><span>بطاطس</span><span>بطاطا</span></div></li>
-          <li><span class="cat">خضار</span><div class="chipset"><span>طماطم</span><span>خيار</span><span>جرجير</span><span>خس</span><span>جزر</span><span>كرنب</span><span>كوسة</span><span>باذنجان</span><span>بصل</span></div></li>
-          <li><span class="cat">فاكهة</span><div class="chipset"><span>موز</span><span>تفاح</span><span>كمثرى</span><span>جوافة</span><span>رمان</span><span>برقوق</span><span>كاكا</span><span>برتقال ويوسفي قريب</span></div></li>
-          <li><span class="cat">سناكس</span><div class="chipset"><span>سوداني</span><span>حمص الشام</span><span>ترمس</span></div></li>
+          <li><span class="cat">بروتين</span><div class="chipset"><span>بيض</span><span>جبنة قريش</span><span>لبن قليل الدسم</span><span>زبادي قليل الدسم</span><span>فراخ من غير جلد</span><span>سمك بلطي</span></div></li>
+          <li><span class="cat">بقوليات</span><div class="chipset"><span>لوبيا (ربع كوب، لو هضمتها)</span></div></li>
+          <li><span class="cat">نشويات</span><div class="chipset"><span>عيش بلدي (نص رغيف)</span><span>رز بني</span><span>بطاطس مسلوقة</span><span>شوفان</span></div></li>
+          <li><span class="cat">خضار</span><div class="chipset"><span>طماطم</span><span>خيار</span><span>جرجير</span><span>خس</span><span>جزر مطبوخ</span><span>كوسة</span><span>سبانخ</span></div></li>
+          <li><span class="cat">فاكهة</span><div class="chipset"><span>جوافة</span><span>برتقال</span><span>يوسفي</span><span>كمثرى</span><span>رمان</span></div></li>
+          <li><span class="cat">سناكس</span><div class="chipset"><span>جوز عين جمل (حفنة صغيرة)</span></div></li>
         </ul>
 
         <ul class="cats card" data-pane-group="tier" data-pane-value="mid" hidden>
           <li><span class="cat">بروتين</span><div class="chipset"><span>صدور فراخ</span><span>فراخ كاملة</span><span>تونة معلّبة</span><span>سمك بلطي</span><span>زبادي يوناني</span><span>جبنة لايت</span></div></li>
-          <li><span class="cat">نشويات</span><div class="chipset"><span>شوفان</span><span>عيش توست أسمر</span><span>برغل</span><span>فريك</span></div></li>
-          <li><span class="cat">خضار</span><div class="chipset"><span>سبانخ</span><span>فاصوليا خضرا</span><span>بسلة</span><span>فلفل رومي</span></div></li>
-          <li><span class="cat">فاكهة</span><div class="chipset"><span>تفاح</span><span>رمان</span><span>مانجا وفراولة في موسمهم</span></div></li>
-          <li><span class="cat">دهون صحية</span><div class="chipset"><span>طحينة</span><span>زبدة فول سوداني</span></div></li>
+          <li><span class="cat">نشويات</span><div class="chipset"><span>شوفان</span><span>رز بني</span></div></li>
+          <li><span class="cat">خضار</span><div class="chipset"><span>سبانخ</span><span>فاصوليا خضرا (نص كوب)</span></div></li>
+          <li><span class="cat">فاكهة</span><div class="chipset"><span>رمان</span><span>فراولة في موسمها</span></div></li>
+          <li><span class="cat">دهون صحية</span><div class="chipset"><span>زيت زيتون (معلقة أو اتنين في الوجبة)</span><span>جوز عين جمل</span></div></li>
         </ul>
 
         <ul class="cats card" data-pane-group="tier" data-pane-value="high" hidden>
-          <li><span class="cat">بروتين</span><div class="chipset"><span>لحمة حمرا من غير دهن</span><span>سمك فيليه أو سلمون</span><span>جمبري</span><span>صدور ديك رومي</span><span>بروتين واي، مش ضروري</span></div></li>
-          <li><span class="cat">نشويات</span><div class="chipset"><span>كينوا</span><span>عيش حبوب كاملة جاهز</span></div></li>
-          <li><span class="cat">خضار</span><div class="chipset"><span>بروكلي</span><span>مشروم</span><span>فلفل ألوان</span></div></li>
-          <li><span class="cat">فاكهة</span><div class="chipset"><span>أفوكادو</span><span>كيوي</span><span>توت</span><span>تفاح مستورد</span></div></li>
-          <li><span class="cat">دهون صحية</span><div class="chipset"><span>زيت زيتون</span><span>لوز</span><span>عين جمل</span><span>كاجو</span></div></li>
+          <li><span class="cat">بروتين</span><div class="chipset"><span>لحمة حمرا من غير دهن</span><span>سمك فيليه أو سلمون</span><span>جمبري</span><span>صدور ديك رومي</span><span>جمبري مشوي</span></div></li>
+          <li><span class="cat">نشويات</span><div class="chipset"><span>رز بني</span></div></li>
+          <li><span class="cat">خضار</span><div class="chipset"><span>بروكلي مطبوخ (قليل)</span></div></li>
+          <li><span class="cat">فاكهة</span><div class="chipset"><span>توت</span></div></li>
+          <li><span class="cat">دهون صحية</span><div class="chipset"><span>زيت زيتون</span><span>عين جمل</span></div></li>
         </ul>
         <p class="lead">أصناف صحية متقسمة حسب سعرها في مصر. الأسعار بتتغير، فالتقسيم بيقارن الأصناف ببعض بس.</p>
-        <p class="example">أرخص بروتين بالنسبة لسعره: البيض، والفول، والجبنة القريش، والكبدة. خليهم أساس أكلك.</p>
+        <p class="example">أرخص بروتين بالنسبة لسعره: البيض، والجبنة القريش، والزبادي، والفراخ. خليهم أساس أكلك.</p>
       </div></details>
 
       <details class="more"><summary>نصايح الأكل</summary><div class="more-b">
         <ul class="list dots">
-          <li><span class="dot"></span><span><b>قلّل:</b> المشروبات المسكّرة، والحلويات، والمقليات، وأي أكل بعد ميعاد قفل المطبخ.</span></li>
+          <li><span class="dot"></span><span><b>ممنوع:</b> المقلي والمحشي والمشروبات المسكّرة والحلويات. <b>وقلّل:</b> أي أكل بعد ميعاد قفل المطبخ.</span></li>
           <li><span class="dot"></span><span><b>لو جعت متأخر:</b> جبنة قريش، أو بيضتين، بدل العيش والحلو.</span></li>
           <li><span class="dot"></span><span><b>يوم المكتب:</b> خد أكلك معاك بدل أكل الطريق، والعشا من 7 لـ 7:30 بعد ما توصل وتصلي.</span></li>
-          <li><span class="dot"></span><span><b>الأحد بالليل:</b> اطبخ فراخ زيادة لغدا الاتنين والتلات.</span></li>
+          <li><span class="dot"></span><span><b>الأحد بالليل:</b> اسلق بيض لبكره، وحضّر الفاكهة والزبادي في شنطة فيها تلج.</span></li>
           <li><span class="dot"></span><span><b>الرجيم القاسي:</b> بيخسّرك عضل، فخليك على العجز البسيط.</span></li>
         </ul>
         <div class="block">
@@ -2101,15 +2106,12 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
             <li><span>بيضة</span><span class="g">6 جم</span></li>
             <li><span>100 جم صدور فراخ مطبوخة</span><span class="g">30 جم</span></li>
             <li><span>100 جم سمك بلطي مطبوخ</span><span class="g">26 جم</span></li>
-            <li><span>100 جم كبدة فراخ مطبوخة</span><span class="g">24 جم</span></li>
-            <li><span>علبة تونة مصفّاة</span><span class="g">25 جم</span></li>
+                        <li><span>علبة تونة مصفّاة</span><span class="g">25 جم</span></li>
             <li><span>100 جم جبنة قريش</span><span class="g">12 جم</span></li>
             <li><span>علبة زبادي يوناني</span><span class="g">12 جم</span></li>
             <li><span>علبة زبادي عادي</span><span class="g">6 جم</span></li>
             <li><span>كوب لبن</span><span class="g">8 جم</span></li>
-            <li><span>كوب عدس مطبوخ</span><span class="g">18 جم</span></li>
-            <li><span>كوب فول مدمس</span><span class="g">13 جم</span></li>
-            <li><span>رغيف عيش بلدي</span><span class="g">8 جم</span></li>
+                                    <li><span>رغيف عيش بلدي</span><span class="g">8 جم</span></li>
   </ul>
           </div>
         </div>
@@ -2223,7 +2225,7 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
         <div class="card table-wrap" id="hist-wrap"><p class="hist-empty">بيحمّل القياسات…</p></div>
         <p class="small muted">عشان تضيف قياس: ابعت صورة ورقة الـ InBody في المحادثة.</p>
       </div>
-      <details class="more"><summary>القياس الجاي: السبت 19 ديسمبر</summary><div class="more-b">
+      <details class="more"><summary>القياس الجاي</summary><div class="more-b">
         <ul class="list dots">
           <li><span class="dot"></span><span>الصبح على الريق، بعد دخول الحمام.</span></li>
           <li><span class="dot"></span><span>من غير تمرين قبله.</span></li>
@@ -2332,7 +2334,7 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
           <li data-dow="1"><div class="day-head"><span class="day-name">الاتنين</span><span class="work">مكتب</span><span class="pill walk">خطوات بس</span></div><span class="day-detail">من غير تمرين، والمشي للمسجد والمشوار بيجمّعوا خطواتك.</span></li>
           <li data-dow="2"><div class="day-head"><span class="day-name">التلات</span><span class="work">مكتب</span><span class="pill walk">خطوات بس</span></div><span class="day-detail">من غير تمرين. ارتاح لما توصل.</span></li>
           <li data-dow="3"><div class="day-head"><span class="day-name">الأربع</span><span class="work">من البيت</span><span class="pill walk">راحة</span></div><span class="day-detail">من غير تمرين. اتمشى وخد خطواتك وكُل بروتينك.</span></li>
-          <li data-dow="4"><div class="day-head"><span class="day-name">الخميس</span><span class="work">من البيت</span><span class="pill">تمرينة التقوية</span></div><span class="day-detail">يوم صيام: التقوية بعد سنة العشاء، يعني بعد الفطار بساعة ونص.</span></li>
+          <li data-dow="4"><div class="day-head"><span class="day-name">الخميس</span><span class="work">من البيت</span><span class="pill">تمرينة التقوية</span></div><span class="day-detail">بعد سنة العشاء على طول، حوالي 6:45.</span></li>
           <li data-dow="5"><div class="day-head"><span class="day-name">الجمعة</span><span class="work">إجازة</span><span class="pill walk">راحة</span></div><span class="day-detail">من غير تمرين. الصحيان مع الفجر والنوم 12 بالليل.</span></li>
         </ul>
       </div>
@@ -2546,6 +2548,13 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
         <p class="fs-h" id="fe-mine-h" hidden>أكلاتي</p>
         <ul class="fs-list" id="fe-mine" hidden></ul>
         <ul class="fs-list" id="fe-list"></ul>
+        <div class="fs-manual" id="fe-manual" hidden>
+          <b>أكلة مش في القايمة؟ اكتبها بنفسك</b>
+          <input class="fs-search" id="fe-mn" type="text" maxlength="60" placeholder="اسم الأكلة" autocomplete="off" aria-label="اسم الأكلة">
+          <div class="fs-row2"><input class="fs-search num" id="fe-mk" type="text" inputmode="numeric" dir="ltr" placeholder="سعرات" autocomplete="off" aria-label="السعرات"><input class="fs-search num" id="fe-mp" type="text" inputmode="numeric" dir="ltr" placeholder="بروتين جم (اختياري)" autocomplete="off" aria-label="البروتين بالجرام"></div>
+          <button type="button" class="btn" id="fe-madd">أضف للوجبة</button>
+          <p class="fs-status" id="fe-mmsg" aria-live="polite"></p>
+        </div>
       </div>
     </div>
     <p class="fs-warn" id="fe-warn" role="alert" hidden></p>
@@ -3552,7 +3561,7 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
   /* the quiet progression: +1 item after 4 closed days in a row, -1 after 2 missed days in a row, Friday is a joker (never counted) */
   function engStep() {
     if (!phaseOn() || !ENG.d || !ENG.s) return;
-    var changed = false;
+    var changed = false, notes = [];
     ['A', 'D'].forEach(function (G) {
       var a = G === 'A', len = (a ? LADDER_A : LADDER_D).length, L = a ? lvlA() : lvlD(), since = settings['lvlSince' + G] || PH_START, res = [];
       if (since < PH_START) since = PH_START;
@@ -3568,8 +3577,10 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
       settings['lvlDir' + G] = nl > L ? 1 : -1;
       settings['lvl' + G] = nl; settings['lvlSince' + G] = todayIso;
       changed = true;
+      notes.push(nl > L ? 'اتضافت مهمة جديدة في ' + (a ? 'الآخرة' : 'الدنيا') + ': ' + (a ? LADDER_A : LADDER_D)[nl - 1].t : 'رجعنا خطوة في ' + (a ? 'الآخرة' : 'الدنيا') + ': اتشالت ' + (a ? LADDER_A : LADDER_D)[L - 1].t);
     });
     if (!changed) return;
+    try { notes.forEach(function (m) { toast(m); }); } catch (e) {}
     if (lvlA() >= LADDER_A.length && lvlD() >= LADDER_D.length) settings.phase = 0;
     saveSettings();
   }
@@ -3744,6 +3755,17 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
   var FOOD_START = AK_START;               // the food card starts with the plan
   var PROT_TARGET = 120, KCAL_BAND = 100;
   function kcalTarget() { var k = settings.kcal; return typeof k === 'number' && k >= 1200 && k <= 3000 ? k : 1750; }
+  /* on the liver and colon plan the day's target is the day's own planned total (a ride day is higher), shifted by any change the person made to the base target */
+  function foodTarget(iso, meals) {
+    if (weekVariant(iso) !== 'D') return kcalTarget();
+    var t = 0; (meals || []).forEach(function (ml) { t += sumK(ml.plan); });
+    return Math.round(t / 10) * 10 + (kcalTarget() - 1750);
+  }
+  function foodTargetAvg() {
+    if (weekVariant(todayIso) !== 'D') return kcalTarget();
+    var t = 0; for (var d = 0; d < 7; d++) { var pl = (VAR.D.plan[d] || []); pl.forEach(function (m) { t += sumK(m); }); }
+    return Math.round(t / 7 / 10) * 10 + (kcalTarget() - 1750);
+  }
   // one unit of each food: kcal and protein (g). Foods counted by weight carry g = grams per unit.
   var FOODS = {
     loaf: { L: 'عيش بلدي', one: 'رغيف', two: 'رغيفين', many: 'أرغفة', al: 'العيش', k: 250, p: 8, c: 'c', st: 0.5 },
@@ -3844,7 +3866,7 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
     w_tuna: { L: 'تونة بالمية', one: 'علبة تونة بالمية مصفّاة (140 جم)', two: 'علبتين تونة بالمية مصفّاة (280 جم)', many: 'علب تونة بالمية مصفّاة (140 جم للواحدة)', al: 'التونة', k: 155, p: 34, c: 'p', st: 0.5 },
     w_oats: { L: 'شوفان', g: 50, name: 'شوفان جاف', al: 'الشوفان', k: 190, p: 6.6, c: 'c', st: 0.5 },
     w_peanut: { L: 'سوداني', one: 'حفنة سوداني (30 جم)', two: 'حفنتين سوداني (60 جم)', many: 'حفنات سوداني (30 جم للواحدة)', al: 'السوداني', k: 176, p: 7.3, c: 's', st: 0.5 },
-    w_oil: { L: 'زيت', one: 'معلقة شاي زيت (5 مل)', two: 'معلقتين شاي زيت (10 مل)', many: 'معالق شاي زيت (5 مل للواحدة)', al: 'الزيت', k: 40, p: 0, c: 'o', st: 1 },
+    w_oil: { L: 'زيت زيتون', one: 'معلقة شاي زيت زيتون (5 مل)', two: 'معلقتين شاي زيت زيتون (10 مل)', many: 'معالق شاي زيت زيتون (5 مل للواحدة)', al: 'الزيت', k: 40, p: 0, c: 'o', st: 1 },
     w_qar: { L: 'جبنة قريش', g: 100, name: 'جبنة قريش', al: 'الجبنة', k: 72, p: 12.4, c: 'p', st: 0.5 },
     w_breast: { L: 'صدور فراخ', g: 100, name: 'صدور فراخ مطبوخة', al: 'الفراخ', k: 165, p: 31, c: 'p', st: 0.5 },
     w_thigh: { L: 'أفخاذ فراخ', g: 100, name: 'أفخاذ فراخ بدون جلد مطبوخة', al: 'الأفخاذ', k: 179, p: 24.8, c: 'p', st: 0.5 },
@@ -3873,17 +3895,28 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
     w_carrot: { L: 'جزر مطبوخ', one: 'كوب جزر مطبوخ (158 جم)', two: 'كوبين جزر مطبوخ (316 جم)', many: 'أكواب جزر مطبوخ (158 جم للواحدة)', al: 'الجزر', k: 55, p: 1.2, c: 'v', st: 0.5 },
     w_peas: { L: 'بسلة مطبوخة', one: 'كوب بسلة مطبوخة (162 جم)', two: 'كوبين بسلة مطبوخة (324 جم)', many: 'أكواب بسلة مطبوخة (162 جم للواحدة)', al: 'البسلة', k: 136, p: 8.7, c: 'v', st: 0.5 },
     w_zucc: { L: 'كوسة مطبوخة', one: 'كوب كوسة مطبوخة (183 جم)', two: 'كوبين كوسة مطبوخة (366 جم)', many: 'أكواب كوسة مطبوخة (183 جم للواحدة)', al: 'الكوسة', k: 27, p: 2.1, c: 'v', st: 0.5 },
-    w_beans: { L: 'فاصوليا خضرا مطبوخة', one: 'كوب فاصوليا مطبوخة (127 جم)', two: 'كوبين فاصوليا مطبوخة (254 جم)', many: 'أكواب فاصوليا مطبوخة (127 جم للواحدة)', al: 'الفاصوليا', k: 44, p: 2.4, c: 'v', st: 0.5 },
+    w_beans: { L: 'فاصوليا خضرا مطبوخة', one: 'كوب فاصوليا خضرا مطبوخة (127 جم)', two: 'كوبين فاصوليا خضرا مطبوخة (254 جم)', many: 'أكواب فاصوليا خضرا مطبوخة (127 جم للواحدة)', al: 'الفاصوليا', k: 44, p: 2.4, c: 'v', st: 0.5 },
     w_spin: { L: 'سبانخ مطبوخة', one: 'كوب سبانخ مطبوخة (183 جم)', two: 'كوبين سبانخ مطبوخة (366 جم)', many: 'أكواب سبانخ مطبوخة (183 جم للواحدة)', al: 'السبانخ', k: 42, p: 5.4, c: 'v', st: 0.5 },
     w_rocket: { L: 'جرجير', one: 'طبق جرجير (40 جم)', two: 'طبقين جرجير (80 جم)', many: 'أطباق جرجير (40 جم للواحدة)', al: 'الجرجير', k: 10, p: 1, c: 'v', st: 0.5 },
     w_lettuce: { L: 'خس', one: 'طبق خس (60 جم)', two: 'طبقين خس (120 جم)', many: 'أطباق خس (60 جم للواحدة)', al: 'الخس', k: 10, p: 0.7, c: 'v', st: 0.5 },
-    w_pepper: { L: 'فلفل أخضر', one: 'حبة فلفل أخضر (119 جم)', two: 'حبتين فلفل أخضر (238 جم)', many: 'حبات فلفل أخضر (119 جم للواحدة)', al: 'الفلفل', k: 24, p: 1, c: 'v', st: 1 }
+    w_pepper: { L: 'فلفل أخضر', one: 'حبة فلفل أخضر (119 جم)', two: 'حبتين فلفل أخضر (238 جم)', many: 'حبات فلفل أخضر (119 جم للواحدة)', al: 'الفلفل', k: 24, p: 1, c: 'v', st: 1 },
+    w_lmilk: { L: 'لبن قليل الدسم', one: 'كوب لبن قليل الدسم (240 مل)', two: 'كوبين لبن قليل الدسم (480 مل)', many: 'أكواب لبن قليل الدسم (240 مل للواحدة)', al: 'اللبن', k: 102, p: 8.2, c: 'd', st: 0.5 },
+    w_lyog: { L: 'زبادي قليل الدسم', one: 'علبة زبادي قليل الدسم (170 جم)', two: 'علبتين زبادي قليل الدسم (340 جم)', many: 'علب زبادي قليل الدسم (170 جم للواحدة)', al: 'الزبادي', k: 107, p: 9, c: 'd', st: 1 },
+    w_walnut: { L: 'جوز عين جمل', one: 'حفنة صغيرة جوز عين جمل (20 جم)', two: 'حفنتين صغيرتين جوز عين جمل (40 جم)', many: 'حفنات صغيرة جوز عين جمل (20 جم للواحدة)', al: 'الجوز', k: 131, p: 3, c: 's', st: 1 },
+    w_white: { L: 'بياض بيض', one: 'بياضة بيضة (33 جم)', two: 'بياضتين (66 جم)', many: 'بياضات (33 جم للواحدة)', al: 'بياض البيض', k: 17, p: 3.6, c: 'p', st: 1 },
+    w_sardine: { L: 'سردين مشوي', g: 100, name: 'سردين مشوي', al: 'السردين', k: 190, p: 24, c: 'p', st: 0.5 },
   };
   /* from 16 Dec the list shows the verified winter foods only; the old ones stay defined so past days keep their numbers */
   Object.keys(FOODS).forEach(function (id) { if (!/^w_/.test(id) && id !== 'tea' && id !== 'coffee') FOODS[id].hide = 1; });
-  var UNH_RX = /سجق|كوارع|برجر|حواوشي|كريب|ألفريدو|الفريدو|سحلب|سفن أب|سفن اب|صودا|بيبسي|كولا|مشروب غازي|عصير|شيبس|مقلي|طعمية|فلافل|كشري|حلويات|كيك|جاتوه|بسبوسة|كنافة|بقلاوة|شوكولات|ايس كريم|آيس كريم|دونات|بيتزا|فطير|مشلتت|لاتيه|سبانش|سكر|عسل|لانشون|بسطرمة|سمبوسة|ناجتس|نوتيلا|ميلك شيك/;
-  function unhealthyName(n) { var s = String(n || '').replace(/(من غير|بدون|بلا)\s*سكر/g, ''); return UNH_RX.test(s); }
-  var UNH_OLD = { soda: 1, sweets: 1, juice: 1, koshari: 1, taamia: 1, hawawshi: 1, fatir: 1, latte: 1, spanish: 1, sugar: 1 };
+  var UNH_RX = /سجق|كوارع|برجر|حواوشي|كريب|الفريدو|الفريدو|سحلب|سفن اب|سفن اب|صودا|بيبسي|كولا|مشروب غازي|عصير|شيبس|مقلي|طعميه|فلافل|كشري|حلويات|كيك|جاتوه|بسبوسه|كنافه|بقلاوه|شوكولات|ايس كريم|ايس كريم|دونات|بيتزا|فطير|مشلتت|لاتيه|سبانش|سكر|عسل|لانشون|بسطرمه|سمبوسه|ناجتس|نوتيلا|ميلك شيك|محشي|فته|فته|جبن\S* رومي|كفته|كفته|كباب|مفروم|حمام|شاورما|محمر|تحمير|كحول|(?:^|\s)خمر|(?:^|\s)بيره(?:\s|$)|سمنه|سمن بلدي|زبده|قشطه|مارجرين|فينو|مشروب طاقه|ريد بول|بطاطس مقليه|بطاطس محمره|كبده مقليه|دبس|فسيخ|رنجه|مايونيز|بشاميل|ممبار|كرشه|فشه|(?:^|\s)بط مشوي|(?:^|\s)وز مشوي|بانيه|كنتاكي|ماكدونالدز|مكدونالدز|ورق عنب|حاجه ساقعه|مشروب ساقع|غازي|بسكوت|بسكويت|كرواسون|ويفر|ايسكريم|شوربه كريمه|كريمه طبخ|بطاطس شيبس|قطايف|زلابيه|بلح الشام|جلاش|حلاوه طحينيه|مربي|وافل|سينابون|بروستد|كرسبي|نبيذ|مسقعه|معمر/;
+  /* heavier on the liver or the colon but not banned: a softer warning */
+  var HEAVY_RX = /موز|تمر|مجفف|زبيب|مانجو|مانجا|بطيخ|فستق|كاجو|فطر|مشروم|بصل|توم|ثوم|كرنب|قرنبيط|علك|سوربيتول|مكرونه|معكرونه|باستا|لبن كامل|سوداني|فول سوداني|كبده|افخاذ|فخاذ|تفاح|عيش ابيض/;
+  function nrmAr(x) { return String(x || '').replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه'); }
+  function unhealthyName(n) { var s = nrmAr(n).replace(/(من غير|بدون|بلا)\s*(سكر|زيت|سمنه|قلي|تحمير)/g, ''); return UNH_RX.test(s); }
+  function heavyName(n) { var s = nrmAr(n).replace(/(من غير|بدون|بلا)\s*(بصل|توم|ثوم)/g, ''); return !unhealthyName(n) && HEAVY_RX.test(s); }
+  var UNH_OLD = { soda: 1, sweets: 1, juice: 1, koshari: 1, taamia: 1, hawawshi: 1, fatir: 1, latte: 1, spanish: 1, sugar: 1, mahshi: 1, fatta: 1, romy: 1, kofta: 1, kebab: 1, mince: 1, shawarma: 1, hamam: 1, foulsw: 1 };
+  var HEAVY_IDS = { w_banana: 1, w_pasta: 1, w_peanut: 1, w_milk: 1, w_liver: 1, w_thigh: 1, w_apple: 1 };
+  function foodFlag(e) { var n = e.f ? (FOODS[e.f] ? FOODS[e.f].L : '') : e.n; if (e.f ? UNH_OLD[e.f] : unhealthyName(n)) return 2; if (e.f ? HEAVY_IDS[e.f] : heavyName(n)) return 1; return 0; }
   var FOOD_IDS = Object.keys(FOODS);
   // the planned meals of each weekday, in the order of the food week in تاب جسمك
   var MEAL_PLAN = (function () {
@@ -3916,6 +3949,7 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
   /* the food week: this week stays as it was (old). From Saturday 14 Nov the weeks alternate: A, B, A, B... */
   var WK_START = '2026-11-14';
   var WC_START = '2026-12-16';     // the winter plan starts here
+  var WD_START = '2026-12-30';     // the liver and colon plan starts here
   var PLAN_A = {
  6: [[['banana',1]], [['shakshuka',1],['egg',1],['shami',1],['veg',1]], [['thigh',2],['brownrice',1],['salad',1]], [['chickpea',1],['egg',2],['shami',1],['rocket',1]]],
  0: [[['oats',1],['milk',1],['egg',2],['kiwi',1]], [['molochick',1],['brownrice',1],['salad',1]], [['grapes',1]], [['shawarma',1.5],['shami',1],['lettuce',1],['greek',1]]],
@@ -3944,30 +3978,44 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
  4: [[['w_oats',1],['w_milk',1],['w_egg',2]], [['w_breast',2.5],['w_pasta',1],['w_carrot',1],['w_oil',1]], [['w_kaka',1]], [['w_qar',2],['w_baladi',1],['w_salad',1]]],
  5: [[['w_banana',1],['w_dates',2]], [['w_foul',1],['w_egg',1],['w_salad',1],['w_oil',1]], [['w_beef',2],['w_brice',1],['w_peas',0.5],['w_salad',1],['w_oil',1]], [['w_cowpea',1],['w_egg',1],['w_qar',1],['w_shami',1]]]
 };
+  /* from 30 Dec: the plan for the fatty liver and the sensitive colon (no frying, no stuffed dishes, fewer starches, less saturated fat) */
+  var PLAN_D = {
+   6: [[['w_orange',1],['w_dates',1],['w_mand',1]],[['w_egg',1],['w_white',2],['w_baladi',0.5],['w_potato',1],['w_orange',1]],[['w_breast',2],['w_brice',1.5],['w_zucc',0.5],['w_salad',1],['w_oil',2]],[['w_qar',1],['w_lyog',1],['w_shami',1],['w_brice',0.5],['w_walnut',1],['w_oil',1]]],
+   0: [[['w_oats',1],['w_lmilk',1],['w_egg',1],['w_orange',1]],[['w_tilapia',2],['w_brice',1],['w_spin',0.5],['w_oil',2]],[['w_guava',1],['w_shami',0.5],['w_mand',1]],[['w_tuna',1],['w_baladi',0.5],['w_salad',1],['w_brice',0.5],['w_oil',1],['w_walnut',1]]],
+   1: [[['w_baladi',0.5],['w_qar',1],['w_salad',1]],[['w_egg',1],['w_white',2],['w_mand',2],['w_walnut',1]],[['w_shami',0.5],['w_lyog',1],['w_orange',1]],[['w_guava',1],['w_orange',1]],[['w_tilapia',2.5],['w_brice',1.5],['w_zucc',0.5],['w_carrot',0.5],['w_oil',3]]],
+   2: [[['w_egg',1],['w_white',2],['w_shami',0.5],['w_salad',1]],[['w_guava',1],['w_walnut',1],['w_mand',1]],[['w_baladi',0.5],['w_qar',0.5],['w_lyog',1],['w_mand',1]],[['w_orange',1],['w_lmilk',1]],[['w_breast',2],['w_brice',1.5],['w_beans',0.5],['w_oil',2]]],
+   3: [[['w_egg',1],['w_white',2],['w_baladi',0.5],['w_lyog',1]],[['w_tilapia',2],['w_brice',1.5],['w_zucc',1],['w_salad',1],['w_oil',3]],[['w_orange',1],['w_mand',1]],[['w_tuna',1],['w_shami',0.5],['w_potato',1],['w_carrot',0.5],['w_oil',1],['w_walnut',1]]],
+   4: [[['w_oats',1],['w_lmilk',1],['w_egg',1],['w_white',2]],[['w_breast',2],['w_brice',1],['w_carrot',1],['w_baladi',0.5],['w_oil',2]],[['w_guava',1],['w_shami',0.5],['w_orange',1]],[['w_qar',1],['w_baladi',0.5],['w_salad',1],['w_zucc',0.5],['w_walnut',1],['w_oil',1]]],
+   5: [[['w_orange',1],['w_lyog',1],['w_shami',0.5]],[['w_egg',1],['w_white',2],['w_salad',1],['w_baladi',0.5],['w_walnut',1],['w_oil',1],['w_orange',1]],[['w_beef',2],['w_brice',1],['w_carrot',1],['w_oil',2]],[['w_qar',1],['w_shami',1],['w_zucc',0.5],['w_oil',1]]]
+  };
+
   var WK_NOTE = {
     old: 'الأسبوع ده الخطة زي ما هي. من السبت 14 نوفمبر الأسابيع بتتبدل بين نسختين A وB',
     A: 'أكل الأسبوع ده: النسخة A، والأسبوع الجاي النسخة B',
     B: 'أكل الأسبوع ده: النسخة B، والأسبوع الجاي النسخة A',
-    C: 'الأكل من 16 ديسمبر: خطة الشتا، كل كمية بالجرام أو المل'
+    C: 'الأكل من 16 ديسمبر: خطة الشتا، كل كمية بالجرام أو المل',
+    D: 'الأكل من 30 ديسمبر: خطة للكبد والقولون، من غير مقلي ولا محشي، ونشويات أقل ودهون صحية. من غير مشروبات محلاة، وجرّب اللبن والزبادي من غير لاكتوز أسبوعين.'
   };
   var WK_SUN = {
     A: 'بالليل اسلق أو اشوي أفخاذ فراخ زيادة لعشا التلات، وانام بدري عشان بكره مكتب.',
     B: 'بالليل اطبخ عدس زيادة لغدا الاتنين، وانام بدري عشان بكره مكتب.',
-    C: 'بالليل اسلق حمص زيادة لغدا الاتنين وبيض لبكره، وانام بدري عشان بكره مكتب.'
+    C: 'بالليل اسلق حمص زيادة لغدا الاتنين وبيض لبكره، وانام بدري عشان بكره مكتب.',
+    D: 'بالليل اسلق بيض لبكره، وحضّر الفاكهة والزبادي في شنطة فيها تلج، وانام بدري عشان بكره مكتب. الأكل الأساسي بتاكله في البيت لما ترجع.'
   };
   function weekVariant(iso) {
     if (iso < WK_START) return 'old';
+    if (iso >= WD_START) return 'D';
     if (iso >= WC_START) return 'C';
     var n = Math.round((parseIso(iso) - parseIso(WK_START)) / 86400000);
     return Math.floor(n / 7) % 2 === 0 ? 'A' : 'B';
   }
   var VAR = (function () {
     function toPlan(raw) { var o = {}; Object.keys(raw).forEach(function (d) { o[d] = raw[d].map(function (m) { return m.map(function (e) { return { f: e[0], q: e[1] }; }); }); }); return o; }
-    function build(raw) {
+    function build(raw, fix) {
       var plan = toPlan(raw), info = {}, meals = {};
       for (var d = 0; d < 7; d++) {
         var m = { snacks: [] };
-        info[d] = (MEAL_INFO[d] || []).map(function (b, i) { return { n: b.n, t: b.t, d: listText(plan[d][i] || []) }; });
+        info[d] = (MEAL_INFO[d] || []).map(function (b, i) { var f = fix && fix[d] && fix[d][i]; return { n: f && f.n || b.n, t: f && f.t || b.t, d: listText(plan[d][i] || []) }; });
         info[d].forEach(function (x) {
           if (/سناك/.test(x.n)) m.snacks.push(x.d); else if (/غدا/.test(x.n)) m.lunch = x.d; else if (/عشا/.test(x.n)) m.dinner = x.d; else if (/فطار/.test(x.n)) m.breakfast = x.d;
         });
@@ -3975,7 +4023,7 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
       }
       return { plan: plan, info: info, meals: meals };
     }
-    return { old: { plan: MEAL_PLAN, info: MEAL_INFO, meals: MEALS }, A: build(PLAN_A), B: build(PLAN_B), C: build(PLAN_C) };
+    return { old: { plan: MEAL_PLAN, info: MEAL_INFO, meals: MEALS }, A: build(PLAN_A), B: build(PLAN_B), C: build(PLAN_C), D: build(PLAN_D, { 3: { 2: { n: 'سناك', t: 'العصر' }, 3: { t: 'بعد العشا' } }, 5: { 0: { n: 'سناك', t: '7:30 الصبح' }, 1: { n: 'فطار', t: '10 الصبح' } } }) };
   })();
   var foodMap = (function () {
     var o = {};
@@ -3993,14 +4041,14 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
     if (f.g) return fmtNum(Math.round(q * f.g)) + ' جم ' + f.name;
     if (q === 1) return f.one;
     if (q === 2) return f.two;
-    if (q === 0.5) return 'نص ' + f.one;
-    if (q === 1.5) return f.one + ' ونص';
+    if (q === 0.5) return 'نص ' + f.one.replace(/\s*\([^)]*\)/, '');
+    if (q === 1.5) { var b15 = f.one.replace(/\s*\([^)]*\)/, ''), m15 = b15.match(/^(كوب|علبة|رغيف)\s+(.*)$/); return m15 ? m15[1] + ' ونص ' + m15[2] : b15 + ' ونص'; }
     if (q >= 3 && q <= 10 && q % 1 === 0) return q + ' ' + f.many;
     return fmtQ(q) + ' ' + f.one;
   }
   function eText(e) { return e.f ? qtyText(FOODS[e.f], e.q) : e.n; }
   function listText(l) { return l.length ? l.map(eText).join('، و') : 'ولا حاجة'; }
-  function defName(n) { return /^(فطار|غدا|عشا)/.test(n) ? 'ال' + n : n; }
+  function defName(n) { return /^(فطار|غدا|عشا)/.test(n) && !/العيلة|معاك/.test(n) ? 'ال' + n : n; }
   function cleanEntry(e) {
     if (!e || typeof e !== 'object') return null;
     if (e.f) {
@@ -4051,7 +4099,7 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
   function adjItems(ml) { return ml.adj.filter(function (e) { return e.q > 0; }).concat(ml.add); }
   // the day: what was eaten, and how the rest of the plan should change to land on the target
   function foodState(iso) {
-    var meals = dayMeals(iso), f = foodMap[iso] || {}, m = f.m || {}, x = f.x || [], T = kcalTarget();
+    var meals = dayMeals(iso), f = foodMap[iso] || {}, m = f.m || {}, x = f.x || [], T = foodTarget(iso, meals);
     var eatK = 0, eatP = 0, planLoggedK = 0;
     meals.forEach(function (ml) {
       ml.log = m[ml.i] || null;
@@ -4065,7 +4113,7 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
     var over = eatK + restK() - T;
     if (rest.length && over > KCAL_BAND) {
       // cut from the meals still to come, latest first: oil, then bread and rice by halves, then fruit, then snacks. Protein stays.
-      var order = ['o', 'c', 'f', 's'];
+      var order = weekVariant(iso) === 'D' ? ['c', 'f', 'o', 's'] : ['o', 'c', 'f', 's'];
       outer: for (var oi = 0; oi < order.length; oi++) {
         for (var ri = rest.length - 1; ri >= 0; ri--) {
           var adj = rest[ri].adj;
@@ -4327,6 +4375,7 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
     $('fe-listpane').hidden = fe.mode !== 'list';
     $('fe-wordspane').hidden = fe.mode !== 'words';
     $('fe-photopane').hidden = fe.mode !== 'photo';
+    $('fe-manual').hidden = can || !!fe.solo;
   }
   function qLabel(f, q) { return f.g ? fmtNum(Math.round(q * f.g)) + ' جم' : fmtQ(q); }
   function renderFoodEdit() {
@@ -4340,7 +4389,10 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
       shown++;
       var li = h('li', q > 0 ? 'on' : '');
       li.appendChild(h('b', null, f.L));
-      li.appendChild(h('span', 'u', (f.g ? f.g + ' جم' : f.one) + '، ' + f.k + ' سعرة، ' + f.p + ' جم بروتين'));
+      var us = h('span', 'u');
+      if (HEAVY_IDS[id]) us.appendChild(h('span', 'est unh soft', '⚠ قلّل'));
+      us.appendChild(document.createTextNode((f.g ? f.g + ' جم' : f.one) + '، ' + f.k + ' سعرة، ' + f.p + ' جم بروتين'));
+      li.appendChild(us);
       var stp = h('span', 'fs-step'), mi = h('button', null, '−', { type: 'button', 'aria-label': 'قلّل ' + f.L }), qq = h('span', 'q num', qLabel(f, q)), pl = h('button', null, '+', { type: 'button', 'aria-label': 'زوّد ' + f.L });
       mi.disabled = q <= 0;
       mi.addEventListener('click', function () { fe.qty[id] = Math.max(0, Math.round((q - f.st) * 100) / 100); renderFoodEdit(); });
@@ -4350,14 +4402,16 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
       li.appendChild(stp);
       ul.appendChild(li);
     });
-    if (!shown) ul.appendChild(h('li', 'fs-empty', 'مفيش أكلة بالاسم ده في القايمة. اكتبها بالكلام' + (sampleFn ? ' من فوق.' : '.')));
+    if (!shown) ul.appendChild(h('li', 'fs-empty', 'مفيش أكلة بالاسم ده في القايمة. ' + (sampleFn ? 'اكتبها بالكلام من فوق.' : 'اكتبها بنفسك تحت.')));
     var mine = $('fe-mine'), mh = $('fe-mine-h'), ml0 = (settings.myFoods || []).filter(function (m) { return !qv || normAr(m.n).indexOf(qv) >= 0; });
     mine.textContent = '';
-    ml0.forEach(function (m) {
+    var mineAll = !!fe.mineAll || !!qv, mineCap = 5;
+    ml0.forEach(function (m, mi) {
+      if (!mineAll && mi >= mineCap) return;
       var li = h('li');
       li.appendChild(h('b', null, m.n));
       var u = h('span', 'u');
-      if (unhealthyName(m.n)) u.appendChild(h('span', 'est unh', '⚠ مش صحي'));
+      if (unhealthyName(m.n)) u.appendChild(h('span', 'est unh', '⚠ ممنوع')); else if (heavyName(m.n)) u.appendChild(h('span', 'est unh soft', '⚠ قلّل'));
       u.appendChild(h('span', 'est', 'تقدير'));
       u.appendChild(document.createTextNode('، ' + fmtNum(m.k) + ' سعرة، ' + r0(m.p) + ' جم بروتين'));
       li.appendChild(u);
@@ -4368,6 +4422,7 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
       li.appendChild(stp);
       mine.appendChild(li);
     });
+    if (!mineAll && ml0.length > mineCap) { var more = h('li', 'fs-more'), mb = h('button', 'linkbtn', 'اعرض كل أكلاتي (' + ml0.length + ')', { type: 'button' }); mb.addEventListener('click', function () { fe.mineAll = true; renderFoodEdit(); }); more.appendChild(mb); mine.appendChild(more); }
     mine.hidden = mh.hidden = !ml0.length;
     var cu = $('fe-custom');
     cu.textContent = '';
@@ -4375,7 +4430,7 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
       var li = h('li', 'on');
       li.appendChild(h('b', null, e.n));
       var u = h('span', 'u');
-      if (unhealthyName(e.n)) u.appendChild(h('span', 'est unh', '⚠ مش صحي'));
+      if (unhealthyName(e.n)) u.appendChild(h('span', 'est unh', '⚠ ممنوع')); else if (heavyName(e.n)) u.appendChild(h('span', 'est unh soft', '⚠ قلّل'));
       if (e.est) u.appendChild(h('span', 'est', 'تقدير، عدّلها لو محتاج'));
       li.appendChild(u);
       var adj = h('div', 'fe-adj');
@@ -4420,14 +4475,14 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
     var st = foodState(iso), ml = slot === 'x' ? null : st.meals.filter(function (m) { return m.i === slot; })[0];
     if (slot !== 'x' && !ml) return;
     fe.xIdx = (slot === 'x' && typeof xj === 'number' && st.x[xj]) ? xj : null;
-    fe.iso = iso; fe.slot = slot; fe.qty = {}; fe.custom = []; fe.mode = 'list'; fe.solo = false; fe.warnKey = ''; $('fe-warn').hidden = true; $('fe-save').textContent = 'احفظ';
+    fe.iso = iso; fe.slot = slot; fe.qty = {}; fe.custom = []; fe.mineAll = false; fe.mode = 'list'; fe.solo = false; fe.warnKey = ''; $('fe-warn').hidden = true; $('fe-save').textContent = 'احفظ';
     var base = ml ? (ml.log ? ml.log.it : ml.changed ? adjItems(ml) : ml.plan) : (fe.xIdx !== null ? st.x[fe.xIdx].it : []);
     var firsts = [];
     base.forEach(function (e) { if (e.f) { if (!fe.qty[e.f]) firsts.push(e.f); fe.qty[e.f] = Math.round(((fe.qty[e.f] || 0) + e.q) * 100) / 100; } else fe.custom.push({ n: e.n, k: e.k, p: e.p, est: e.est }); });
     fe.order = firsts.concat(FOOD_IDS.filter(function (id) { return firsts.indexOf(id) < 0 && !FOODS[id].hide; }));
     $('fe-title').textContent = ml ? defName(ml.n) + ': كلت إيه؟' : 'أكلة مختلفة';
     if (fe.xIdx !== null) $('fe-title').textContent = 'عدّل الأكلة';
-    $('fe-sub').textContent = ml ? (ml.log ? 'عدّل اللي اتسجل' : 'بدل اللي كان مكتوب') : (fe.xIdx !== null ? 'غيّر الاسم أو الكمية أو الأرقام' : 'أكلة مش مكتوبة في الخطة');
+    $('fe-sub').textContent = ml ? (ml.log ? 'عدّل اللي اتسجل' : 'بدل اللي كان مكتوب') : (fe.xIdx !== null ? 'غيّر الأكلة أو الكمية أو الأرقام' : 'أكلة مش مكتوبة في الخطة');
     $('fe-plan').hidden = !ml;
     $('fe-skip').hidden = !ml || (ml.log && ml.log.h === 's');
     $('fe-unlog').hidden = !ml || !ml.log;
@@ -4442,16 +4497,21 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
     fitFe();
   }
   function feBad(items) {
-    var bad = [];
-    items.forEach(function (e) { var n = e.f ? (UNH_OLD[e.f] ? FOODS[e.f].L : '') : e.n; if (n && (e.f ? true : unhealthyName(n)) && bad.indexOf(n) < 0) bad.push(n); });
-    return bad;
+    var bad = [], soft = [];
+    items.forEach(function (e) { var n = e.f ? (FOODS[e.f] ? FOODS[e.f].L : '') : e.n, fl = foodFlag(e); if (!n) return; if (fl === 2 && bad.indexOf(n) < 0) bad.push(n); else if (fl === 1 && soft.indexOf(n) < 0) soft.push(n); });
+    return { bad: bad, soft: soft };
   }
   function saveFoodEdit() {
     var items = feEntries(), iso = fe.iso, slot = fe.slot;
-    var bad = feBad(items), wk = bad.join('|');
-    if (bad.length && fe.warnKey !== wk) {
+    var fb = feBad(items), wk = fb.bad.join('|') + '#' + fb.soft.join('|');
+    if ((fb.bad.length || fb.soft.length) && fe.warnKey !== wk) {
       fe.warnKey = wk;
-      var w = $('fe-warn'); w.textContent = '⚠ تنبيه: ده أكل مش صحي (' + bad.join('، ') + '). لو متأكد دوس «احفظ برضو».'; w.hidden = false;
+      var w = $('fe-warn');
+      w.className = 'fs-warn' + (fb.bad.length ? '' : ' soft');
+      w.textContent = fb.bad.length
+        ? '⛔ ممنوع على حالتك (' + fb.bad.join('، ') + '): مقلي أو دسم أو محشي أو سكريات، وده مش مناسب للكبد الدهني ولا للقولون. لو متأكد دوس «احفظ برضو».'
+        : '⚠ أكل تقيل شوية على الكبد أو القولون (' + fb.soft.join('، ') + '). قلّل الكمية أو اختار بديل، ولو متأكد دوس «احفظ برضو».';
+      w.hidden = false;
       $('fe-save').textContent = 'احفظ برضو';
       return;
     }
@@ -4489,6 +4549,17 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
   $('fe-skip').addEventListener('click', function () { var iso = fe.iso, slot = fe.slot; closeSheet(feDlg); setFood(iso, function (f) { f.m = f.m || {}; f.m[slot] = { h: 's', it: [] }; }); });
   $('fe-unlog').addEventListener('click', function () { var iso = fe.iso, slot = fe.slot; closeSheet(feDlg); setFood(iso, function (f) { if (f.m) delete f.m[slot]; }); });
   $('fe-x').addEventListener('click', function () { closeSheet(feDlg); });
+  function feDigits(v) { return String(v || '').replace(/[٠-٩]/g, function (c) { return String(c.charCodeAt(0) - 0x660); }).replace(/[۰-۹]/g, function (c) { return String(c.charCodeAt(0) - 0x6F0); }).replace(/[٫,]/g, '.').replace(/[^0-9.]/g, ''); }
+  $('fe-madd').addEventListener('click', function () {
+    var n = $('fe-mn').value.trim(), k = Math.round(parseFloat(feDigits($('fe-mk').value))), pv = feDigits($('fe-mp').value), p = pv === '' ? 0 : Math.round(parseFloat(pv) * 10) / 10, msg = $('fe-mmsg');
+    if (!n) { msg.textContent = 'اكتب اسم الأكلة.'; return; }
+    if (!isFinite(k) || k < 1 || k > 3000) { msg.textContent = 'اكتب السعرات (رقم من 1 لـ 3000).'; return; }
+    if (!isFinite(p) || p < 0 || p > 300) { msg.textContent = 'البروتين لازم يكون رقم من 0 لـ 300.'; return; }
+    msg.textContent = '';
+    fe.custom.push({ n: n, k: k, p: p, est: 1 });
+    $('fe-mn').value = ''; $('fe-mk').value = ''; $('fe-mp').value = '';
+    renderFoodEdit();
+  });
   feDlg.addEventListener('click', function (e) { if (e.target === feDlg) closeSheet(feDlg); });
   function rememberFood(e) {
     var key = normAr(e.n);
@@ -4659,7 +4730,7 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
 
   /* the food week in تاب جسمك carries the numbers, from the same plan */
   function renderFoodWeek() {
-    $('ft-k').textContent = fmtNum(kcalTarget());
+    $('ft-k').textContent = fmtNum(foodTargetAvg()); var ftl = $('ft-k').parentNode.parentNode.querySelector('.l'); if (ftl) ftl.textContent = weekVariant(todayIso) === 'D' ? 'في اليوم في المتوسط، وبتزيد يوم العجلة' : 'في اليوم، نفس الرقم كل يوم';
     var cv = weekVariant(todayIso), V = VAR[cv] || VAR.old, lbl = $('wk-lbl');
     if (lbl) lbl.textContent = WK_NOTE[cv] || '';
     function gCell(g, k, p) { g.className = 'm-g'; g.innerHTML = ''; g.appendChild(h('b', 'num', fmtNum(k))); g.appendChild(document.createTextNode(' سعرة')); g.appendChild(el('br')); g.appendChild(h('span', 'num', p + ' جم')); }
@@ -4682,6 +4753,7 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
       });
       var box = document.querySelector('[data-pane-group="day"][data-pane-value="' + d + '"] .meal-total');
       if (box) box.textContent = 'حوالي ' + fmtNum(K) + ' سعرة و' + P + ' جم بروتين';
+      if (cv === 'D' && (d === 3 || d === 5)) { var pl = pane && pane.querySelector('.meal-head .pill'); if (pl) { pl.textContent = 'من غير تمرين'; pl.className = 'pill walk'; } }
       if (d === 0 && cv !== 'old') { var ex = pane && pane.querySelector('.example'); if (ex) ex.textContent = WK_SUN[cv]; }
     }
   }
@@ -4751,7 +4823,7 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
     box.textContent = '';
     var head = h('div', 'fc-head');
     head.appendChild(h('h2', 'sec-title', 'الوزن كل جمعة'));
-    head.appendChild(h('span', 'small muted', 'هدفك ' + fmtNum(kcalTarget()) + ' سعرة، وتنزل ربع لنص كيلو في الأسبوع'));
+    head.appendChild(h('span', 'small muted', 'هدفك ' + fmtNum(foodTargetAvg()) + ' سعرة' + (weekVariant(todayIso) === 'D' ? ' في المتوسط' : '') + '، وتنزل ربع لنص كيلو في الأسبوع'));
     box.appendChild(head);
     var ws = weights.slice(), last = ws[ws.length - 1], prev = ws[ws.length - 2];
     if (last) {
@@ -4782,7 +4854,7 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
     var note = h('div', 'note go wt-note'), msg = '', act = null;
     var recent = ws.filter(function (w) { return last && (parseIso(last.date) - parseIso(w.date)) / 864e5 <= 22; });
     var span = recent.length >= 2 ? (parseIso(recent[recent.length - 1].date) - parseIso(recent[0].date)) / 864e5 : 0;
-    if (ws.length < 2) msg = 'سجّل وزنك كل جمعة. بعد 3 أسابيع هقولك إذا كان هدف الـ ' + fmtNum(kcalTarget()) + ' سعرة مظبوط.';
+    if (ws.length < 2) msg = 'سجّل وزنك كل جمعة. بعد 3 أسابيع هقولك إذا كان هدف الـ ' + fmtNum(foodTargetAvg()) + ' سعرة مظبوط.';
     else if (span < 13) msg = 'محتاج 3 أسابيع على الأقل عشان نحكم على الهدف. كمّل تسجيل كل جمعة.';
     else {
       var rate = Math.round((recent[0].kg - recent[recent.length - 1].kg) / (span / 7) * 100) / 100;
@@ -5310,9 +5382,9 @@ function renderScores(iso) {
     // food
     var fl = L.filter(function (iso) { var f = foodMap[iso]; return f && ((f.m && Object.keys(f.m).length) || (f.x && f.x.length)); });
     if (fl.length) {
-      var T = kcalTarget(), fk = 0, fp = 0, okD = 0, meals = 0;
-      fl.forEach(function (iso) { var fs = foodState(iso); fk += fs.eatK; fp += fs.eatP; if (Math.abs(fs.eatK - T) <= KCAL_BAND && fs.eatP >= PROT_TARGET - 8) okD++; meals += Object.keys((foodMap[iso] || {}).m || {}).length; });
-      card('fd', 'الأكل', okD / fl.length, ['اتسجل أكل ' + fl.length + ' من ' + n + ' يوم، ' + meals + ' وجبة.', 'المتوسط ' + fmtNum(r0(fk / fl.length)) + ' سعرة و' + r0(fp / fl.length) + ' جم بروتين (الهدف ' + fmtNum(T) + ' سعرة و' + PROT_TARGET + ' جم).', okD + ' من ' + fl.length + ' يوم في الهدف.'], 'الأكل: ' + okD + ' من ' + fl.length + ' يوم في الهدف.');
+      var T = kcalTarget(), fk = 0, fp = 0, okD = 0, meals = 0, tk = 0;
+      fl.forEach(function (iso) { var fs = foodState(iso); fk += fs.eatK; fp += fs.eatP; tk += fs.T; if (Math.abs(fs.eatK - fs.T) <= KCAL_BAND && fs.eatP >= PROT_TARGET - 8) okD++; meals += Object.keys((foodMap[iso] || {}).m || {}).length; });
+      card('fd', 'الأكل', okD / fl.length, ['اتسجل أكل ' + fl.length + ' من ' + n + ' يوم، ' + meals + ' وجبة.', 'المتوسط ' + fmtNum(r0(fk / fl.length)) + ' سعرة و' + r0(fp / fl.length) + ' جم بروتين (الهدف ' + fmtNum(r0(tk / fl.length)) + ' سعرة و' + PROT_TARGET + ' جم).', okD + ' من ' + fl.length + ' يوم في الهدف.'], 'الأكل: ' + okD + ' من ' + fl.length + ' يوم في الهدف.');
     } else card('fd', 'الأكل', null, ['مفيش أكل متسجل الأسبوع ده.'], 'سجّل أكلك عشان نعرف نقيّمه.');
 
     // water and daily habits
@@ -8075,7 +8147,7 @@ function renderScores(iso) {
       var li = el('li', (v < 50 ? 'low' : '') + (gold ? ' gold' : '') + ' c' + (rowN++ % 4));
       var hi = el('span', 'hi'); hi.innerHTML = icon(iconFor(name));
       li.appendChild(hi);
-      var ht = el('span', 'ht'); ht.appendChild(el('b', 'hl', name)); ht.appendChild(el('small', null, 'آخر ' + list.length + ' يوم'));
+      var ht = el('span', 'ht'); ht.appendChild(el('b', 'hl', name)); ht.appendChild(el('small', null, 'آخر ' + (list.length === 1 ? 'يوم' : list.length === 2 ? 'يومين' : list.length + (list.length <= 10 ? ' أيام' : ' يوم'))));
       li.appendChild(ht);
       li.appendChild(el('span', 'hp num', v + '%'));
       var track = el('span', 'bar'), fill = el('i');

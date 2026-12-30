@@ -161,7 +161,7 @@
   }
 
   /* ---------- تقدّمك ---------- */
-  function closed(iso) { return T.hasAny(iso) && (!T.base(iso, 0).left || T.isGood(iso)); }
+  function closed(iso) { return T.hasAny(iso) && (!T.base(iso, 0, 0).left || T.isGood(iso)); }
   function progress() {
     var wk = T.repWeeks().slice(0, 8), n = wk.map(function (e) { var c = 0; for (var i = 0; i < 7; i++) if (closed(T.iso(T.add(T.parse(e), -i)))) c++; return c; }), last = n[0] || 0, r = n.slice().reverse(), mx = Math.max(4, Math.max.apply(null, r.concat(0)));
     var bars = r.map(function (v, i) { return '<div class="' + (i === r.length - 1 ? 'l' : '') + '"><span>' + v + '</span><i style="height:' + v / mx * 46 + 'px"></i></div>'; }).join('');
@@ -267,7 +267,7 @@
   function hidePage() { var p = page; page = null; P.classList.remove('on'); setTimeout(function () { p.back(); if (!page) P.hidden = true; }, 340); draw(); }
   function pop() { var x = stack.pop(); if (x === 'sheet') hideSheet(); else if (x === 'page') hidePage(); }
   function close() { if (!stack.length) return; pop(); if (history.state && history.state.nx > stack.length) { try { history.back(); } catch (e) {} } }
-  addEventListener('popstate', function () { var n = (history.state && history.state.nx) || 0; if (history.state && (history.state.tzl || history.state.tzsheet)) return; while (stack.length > n) pop(); });
+  addEventListener('popstate', function () { var n = (history.state && history.state.nx) || 0; if (history.state && (history.state.tzl || history.state.tzsheet || history.state.tzd)) return; while (stack.length > n) pop(); });
   function openSheet(o) {
     var f = d.activeElement; if (f && f.blur && SB.contains(f)) f.blur();
     sheet = o; if (!o.iso) o.iso = T.sel(); SB._h = null; drawSheet(); SB.scrollTop = 0;
@@ -401,4 +401,25 @@
   draw(); setInterval(draw, 20000);
   d.addEventListener('visibilitychange', function () { if (!d.hidden) draw(); });
   setTimeout(window.__nxPing, 3200);
+  /* the dialogs (food editor, steps, day, ...) close on the phone's Back instead of leaving the app */
+  (function () {
+    var open = [], skipN = 0, lastBack = 0, hb = history.back.bind(history);
+    // any programmatic history.back() (a sheet closing before a dialog opens, say) reports its popstate late: never count that as the person's Back
+    history.back = function () { lastBack = Date.now(); return hb(); };
+    function repush() { if (open.length) { try { history.pushState({ tzd: open.length }, ''); } catch (e) {} } }
+    Array.prototype.forEach.call(d.querySelectorAll('.dlg-backdrop'), function (b) {
+      new MutationObserver(function () {
+        var i = open.indexOf(b);
+        if (!b.hidden && i < 0) { open.push(b); try { history.pushState({ tzd: open.length }, ''); } catch (e) {} }
+        else if (b.hidden && i >= 0) { open.splice(i, 1); if (history.state && history.state.tzd) { skipN++; hb(); } }
+      }).observe(b, { attributes: true, attributeFilter: ['hidden'] });
+    });
+    addEventListener('popstate', function () {
+      if (skipN > 0) { skipN--; repush(); return; }
+      if (Date.now() - lastBack < 700) { repush(); return; }
+      var b = open[open.length - 1]; if (!b) return;
+      var x = b.querySelector('.navbtn,[aria-label="اقفل"]');
+      if (x) x.click(); else b.hidden = true;
+    });
+  })();
 })();

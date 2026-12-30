@@ -84,6 +84,8 @@
   function rowH(r) {
     return '<div class="row' + (r.on ? ' done' : '') + '"><button class="b" data-a="' + esc(r.tap || r.a) + '"' + (r.tap ? '' : ' tabindex="-1" aria-hidden="true"') + '>' + art(r.ic) + '<span class="t">' + esc(r.l) + '</span><span class="v">' + esc(r.v) + '</span></button><button class="c" data-a="' + esc(r.a) + '" aria-pressed="' + r.on + '" aria-label="' + esc((r.add ? 'زوّد كوباية مية' : r.l) + (r.on ? '، خلص' : '')) + '">' + (r.add ? '<span class="add">' + L('plus', 2.6) + '</span>' : '<span class="o ' + (r.on ? 'j' : '') + '">' + (r.on ? L('tick', 2.8) : '') + '</span>') + '</button></div>';
   }
+  function laySk() { var hs = [66, 44, 58]; try { var v = (localStorage.getItem('tz-lay3') || '').split(',').map(Number).filter(function (n) { return n >= 30 && n <= 140; }); if (v.length && v.length < 5) hs = v; } catch (e) {} return hs.map(function (h) { return '<div class="spb' + (h === 66 ? ' act' : h === 44 ? ' note' : '') + '" style="height:' + h + 'px"></div>'; }).join(''); }
+  function secSk() { return '<div class="sech"><i style="width:62px"></i><i style="width:67px;border-radius:99px"></i></div><div class="rows"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>'; }
   function home() {
     if (M.dataset.t !== 'home') { M.dataset.t = 'home'; M.innerHTML = '<div class="hd"></div><div class="wrap"><div id="h1"></div><div id="h2"></div><div id="h3"></div><div id="h4"></div></div>'; }
     var iso = T.sel(), isT = iso === T.todayIso, dt = T.parse(iso), t = T.times(dt), g = T.game(), yest = T.iso(T.add(T.today, -1));
@@ -98,6 +100,7 @@
     }
     put(M.querySelector('#h1'), c);
     put(M.querySelector('#h2'), T.isNew(iso) ? five(iso, 'pray:') : '');
+    if (!T.ready()) { put(M.querySelector('#h3'), laySk()); put(M.querySelector('#h4'), secSk()); return; } // data not here yet: skeleton with the real sizes
     var na = isT ? T.now() : null, h3 = '', open5 = isT ? PR.filter(function (k) { var x = pst(iso, k); return !x.lock && !x.c; }) : [], neck = !open5.length && na && /الرقبة/.test(na.t);
     if (open5.length) h3 = act('mosque', 'عليك دلوقتي', 'سجّل ' + (open5.length > 3 ? open5.length + ' صلوات' : open5.map(function (k) { return T.prName(k, dt); }).join(' و')), 'سجّل', 'popen');
     else if (na) h3 = neck ? act('neckW', 'عليك دلوقتي', T.neckT(iso) > 1 ? na.t.replace('، مرة', '،').replace('روتين ', '') : 'روتين الرقبة، 3 دقايق', 'ابدأ', 'neck') : act('waterW', 'عليك دلوقتي', 'كوباية مية، ' + (T.water(iso) + 1) + ' من ' + T.waterT(iso), 'شربتها', 'chip:مية');
@@ -108,7 +111,8 @@
       if (T.isNew(iso)) { var dr = T.dayRows(iso), nxI = isT ? dr.items.filter(function (x) { return x.at && x.at > new Date() && !x.gone && !/^(من غير|صلاة|الفجر|الظهر|العصر|المغرب|العشاء|الجمعة)/.test(x.t); })[0] : null; h3 += '<button class="nxl press" data-a="plan">' + (nxI ? '<span class="tm">' + T.fmtT(nxI.at) + '</span><span class="m"><small>الجاي</small><b>' + esc(nxI.t) + '</b></span>' : '<span class="tm">' + L('clock', 2) + '</span><span class="m"><b>' + (isT ? 'يومك كله' : 'جدول اليوم ده') + '</b></span>') + L('next', 2.4) + '</button>'; }
     }
     put(M.querySelector('#h3'), h3);
-    if (!T.ready()) { put(M.querySelector('#h4'), '<div class="rows"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>' + (window.__tzSlow ? '<p class="sk-msg">بنحمّل بياناتك… لو النت بطيء استنى شوية.</p>' : '')); return; }
+    if (isT && T.synced && T.synced()) { try { requestAnimationFrame(function () { var hs = Array.prototype.map.call(M.querySelector('#h3').children, function (c) { return Math.round(c.getBoundingClientRect().height); }).filter(function (n) { return n > 20; }); if (hs.length) localStorage.setItem('tz-lay3', hs.join(',')); }); } catch (e) {} }
+    if (!T.ready()) { put(M.querySelector('#h4'), secSk()); return; }
     var R = rows(iso), todo = R.filter(function (r) { return !r.on && !(neck && r.raw === 'رقبة'); }), done = R.filter(function (r) { return r.on; });
     var allDone = !todo.length && !na && T.isNew(iso) && PR.every(function (k) { return pst(iso, k).c; });
     put(M.querySelector('#h4'), grouped(todo) + (allDone ? '<div class="note">' + (T.base(iso).left ? 'خلصت كل اللي عليك.' : 'اليوم اتقفل، ربنا يتقبّل.') + '</div>' : '') + (done.length ? '<button class="fold" data-a="fold" aria-expanded="' + open + '">خلصت ' + done.length + L('down', 2.6) + '</button>' + (open ? '<div class="rows" style="margin-top:0">' + done.map(rowH).join('') + '</div>' : '') : ''));

@@ -130,7 +130,7 @@
 #nxpb .ql{background:#fff;border-radius:20px;margin-top:10px;padding:0 14px}#nxpb .ql>div{display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 0}#nxpb .ql>div+div{border-top:1px solid var(--ln)}#nxpb .ql .su{width:38px;height:38px;border-radius:50%;background:var(--cl);color:var(--c);display:grid;place-items:center;flex:none}#nxpb .ql .su svg{width:22px;height:22px}#nxpb .ql .m{flex:1;min-width:0}#nxpb .ql .m b{display:block;font-size:15px;font-weight:600}#nxpb .ql small{font-size:13px;color:var(--mu)}#nxpb .ql button{height:44px;padding:0 16px;border-radius:22px;background:var(--c);color:#fff;font-size:14px;font-weight:600;flex:none}#nxpb .ql button.un{background:var(--bg);color:var(--cd)}
 #nxpb .mo{display:block;width:100%;height:48px;background:none;color:var(--cd);font-weight:600;font-size:14px;text-align:center;margin-top:8px!important}#nxpb .em{text-align:center;color:var(--mu);font-size:14px;margin:26px 0}
 /* ---------- the existing panes and dialogs, in the new colours ---------- */
-html body>.app,html body nav.bottomnav,#tzsk,#tzTheme,#tzhint,html body #nxpb .bd-mini,html body #nxpb .screen-title{display:none!important}
+html body>.app,html body nav.bottomnav,#tzTheme,#tzhint,html body #nxpb .bd-mini,html body #nxpb .screen-title{display:none!important}
 html,html body{background:#F1F6F7!important;overscroll-behavior:none!important}
 html:root:not([data-theme="dark"]),html[data-theme="light"]{--bg:#F1F6F7;--surface:#FFFFFF;--track:#E6EFF1;--ink:#18272B;--muted:#56646A;--line:#E3ECEE;--go:#17808C;--go-soft:#DDF1F3;--gold:#17808C;--gold-soft:#DDF1F3;--blue:#17808C;--blue-soft:#DDF1F3;--red:#C93327;--red-soft:#FBE3E0;--amber:#A9521B;--amber-soft:#FBEBDC;--btn:#17808C;--on-btn:#fff;--on-accent:#fff;--on-gold:#fff;--fire:#E8944A;--sun:#E8944A;--dash:#CBD5D7;--tint-ak:#fff;--tint-du:#fff;--tint-n:#F1F6F7;--surf-in:#fff;--heat-1:#DDF1F3;--heat-2:#9CD0D6;--heat-3:#4DA7B2;--heat-4:#17808C;--soft:none;--lift:none;--shadow:none;--glow:rgba(23,128,140,.2);--hero-grad:#fff;--font-display:"Readex Pro",Tahoma,sans-serif;--font-body:"Readex Pro",Tahoma,sans-serif}
 html body #nxpb,html body .dlg,html body #session,html body #tzsheet,html body #tzpage,html body #toast,html body #authov,html body .dlg *:not(svg):not(path),html body #nxpb *:not(svg):not(path),html body #tzsheet *,html body #tzpage *,html body #session *:not(svg):not(path){font-family:"Readex Pro",Tahoma,sans-serif!important;letter-spacing:0!important}
@@ -160,3 +160,5 @@ html body #tzpage .tzp-b{padding-inline:16px}html body #tzpage .tzp-b .tzst{padd
 #nx .sec span{font-size:12.5px;font-weight:600;color:var(--cd);background:var(--cl);padding:3px 11px;border-radius:99px}
 #nx .sec.du span{color:#9A5217;background:#FBEBDB}
 #nx .sec + .rows{margin-top:8px}
+
+#nx .sk-msg{margin:10px 4px 0;text-align:center;font-size:13px;color:var(--muted,#5b6f73)}

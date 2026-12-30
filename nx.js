@@ -108,7 +108,7 @@
       if (T.isNew(iso)) { var dr = T.dayRows(iso), nxI = isT ? dr.items.filter(function (x) { return x.at && x.at > new Date() && !x.gone && !/^(من غير|صلاة|الفجر|الظهر|العصر|المغرب|العشاء|الجمعة)/.test(x.t); })[0] : null; h3 += '<button class="nxl press" data-a="plan">' + (nxI ? '<span class="tm">' + T.fmtT(nxI.at) + '</span><span class="m"><small>الجاي</small><b>' + esc(nxI.t) + '</b></span>' : '<span class="tm">' + L('clock', 2) + '</span><span class="m"><b>' + (isT ? 'يومك كله' : 'جدول اليوم ده') + '</b></span>') + L('next', 2.4) + '</button>'; }
     }
     put(M.querySelector('#h3'), h3);
-    if (!T.ready()) { put(M.querySelector('#h4'), '<div class="rows"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>'); return; }
+    if (!T.ready()) { put(M.querySelector('#h4'), '<div class="rows"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>' + (window.__tzSlow ? '<p class="sk-msg">بنحمّل بياناتك… لو النت بطيء استنى شوية.</p>' : '')); return; }
     var R = rows(iso), todo = R.filter(function (r) { return !r.on && !(neck && r.raw === 'رقبة'); }), done = R.filter(function (r) { return r.on; });
     var allDone = !todo.length && !na && T.isNew(iso) && PR.every(function (k) { return pst(iso, k).c; });
     put(M.querySelector('#h4'), grouped(todo) + (allDone ? '<div class="note">' + (T.base(iso).left ? 'خلصت كل اللي عليك.' : 'اليوم اتقفل، ربنا يتقبّل.') + '</div>' : '') + (done.length ? '<button class="fold" data-a="fold" aria-expanded="' + open + '">خلصت ' + done.length + L('down', 2.6) + '</button>' + (open ? '<div class="rows" style="margin-top:0">' + done.map(rowH).join('') + '</div>' : '') : ''));

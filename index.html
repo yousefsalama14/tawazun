@@ -8671,7 +8671,8 @@ function renderScores(iso) {
   function nxHook(f) { return function () { var r = f.apply(this, arguments); nxTell(); return r; }; }
   renderDay = nxHook(renderDay); renderSummary = nxHook(renderSummary); renderNights = nxHook(renderNights); renderRides = nxHook(renderRides); renderWeight = nxHook(renderWeight);
   renderInbody = (function (f) { return function (r) { var x = f.apply(this, arguments); nxInbody = r; nxTell(); return x; }; })(renderInbody);
-  setTimeout(function () { ENG.t = true; nxTell(); }, 3000);
+  setTimeout(function () { window.__tzSlow = true; nxTell(); }, 6000);
+  setTimeout(function () { ENG.t = true; nxTell(); }, 15000);
   function nxRow(it, iso) { // same rules as the old list's own check buttons
     var k = rowKey(it); if (!k || k.mk || iso > todayIso) return null;
     var c = k.chip ? chipByLabel(k.chip) : null; if (k.chip && !c) return null;
@@ -8797,7 +8798,7 @@ document.getElementById('auMailNew').onclick=function(){err.textContent='';creat
 var userP=new Promise(function(res){var first=true;onAuthStateChanged(auth,function(u){ov.classList.toggle('on',!u);if(u){window.__tzUser=u;if(first){first=false;res(u)}renderBackup();}else if(first){/* wait */}})});
 
 function wrapCol(p,n){var cr=collection(fs,p+'/'+n);return{
-  onSnapshot:function(cb,er){return onSnapshot(cr,function(s){if(window.__tzReady)setTimeout(window.__tzReady,120);cb({docs:s.docs.map(function(d){return{id:d.id,exists:true,data:function(){return d.data()}}})})},er||function(){})},
+  onSnapshot:function(cb,er){return onSnapshot(cr,function(s){cb({docs:s.docs.map(function(d){return{id:d.id,exists:true,data:function(){return d.data()}}})})},er||function(){})},
   doc:function(id){var r=doc(fs,p+'/'+n+'/'+id);return{
     set:function(d){setDoc(r,d).catch(function(e){console.warn('set',e)});return Promise.resolve()},
     get:function(){return getDoc(r).then(function(s){return{id:id,exists:s.exists(),data:function(){return s.data()}}})},
@@ -8887,12 +8888,7 @@ html body details.more>summary:active,html body .row:active{background:var(--tra
 #tzhint b{display:block;font-size:14px}
 #tzhint button{flex:none;border:0;background:var(--track);color:var(--ink);border-radius:999px;width:32px;height:32px;font-size:16px}
 
-/* 9. skeleton (first load only, until the first data snapshot) */
-@keyframes tzsh{0%{background-position:200% 0}100%{background-position:-200% 0}}
-#tzsk{position:fixed;inset:0;z-index:18;background:var(--bg);padding:calc(env(safe-area-inset-top,0px) + 58px) 16px 0;display:flex;flex-direction:column;gap:14px;opacity:1;transition:opacity .25s ease;pointer-events:none}
-#tzsk.out{opacity:0}
-#tzsk i{display:block;border-radius:16px;background:linear-gradient(100deg,var(--track) 30%,color-mix(in srgb,var(--surface) 60%,var(--track)) 50%,var(--track) 70%);background-size:200% 100%;animation:tzsh 1.3s linear infinite}
-@media (prefers-reduced-motion:reduce){#tzsk i{animation:none}.session:not([hidden]){animation:none}.tz-thumb{transition:none}}
+@media (prefers-reduced-motion:reduce){.session:not([hidden]){animation:none}.tz-thumb{transition:none}}
 html body .bkcard{margin:0 0 12px !important}
 
 /* ===== batch 1: four tabs, account avatar + sheet, pages ===== */
@@ -9022,12 +9018,7 @@ try{new MutationObserver(themeCard).observe(d.body,{subtree:true,childList:true}
 try{var ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 if(ios&&!navigator.standalone&&!localStorage.getItem('tz-a2hs')){setTimeout(function(){var ov=d.getElementById('authov');if(ov&&ov.classList.contains('on'))return;var h=d.createElement('div');h.id='tzhint';h.setAttribute('role','status');h.innerHTML='<div style="flex:1"><b>ضيفه على الشاشة الرئيسية</b>اضغط Share وبعدين Add to Home Screen عشان يشتغل زي أي تطبيق.</div><button type="button" aria-label="إغلاق">×</button>';h.querySelector('button').onclick=function(){h.remove();try{localStorage.setItem('tz-a2hs','1')}catch(e){}};d.body.appendChild(h)},4000)}}catch(e){}
 
-/* skeleton: shown only if the first data snapshot is slower than the launch splash */
-var sk=null,cleared=false;
-function clear(){if(cleared)return;cleared=true;if(sk){sk.classList.add('out');var s=sk;setTimeout(function(){s.remove()},300)}}
-window.__tzReady=clear;
-setTimeout(function(){if(cleared)return;sk=d.createElement('div');sk.id='tzsk';sk.setAttribute('aria-hidden','true');[['44px','60%'],['40px','100%'],['260px','100%'],['110px','100%'],['110px','100%']].forEach(function(a){var i=d.createElement('i');i.style.height=a[0];i.style.width=a[1];sk.appendChild(i)});d.body.appendChild(sk)},450);
-setTimeout(clear,3000)
+
 })})();
 
 </script><script>(function(){var d=document,H=d.documentElement;

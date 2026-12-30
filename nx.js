@@ -129,13 +129,12 @@
     for (i = 0; i < (first.getDay() + 1) % 7; i++) c += '<span></span>';
     for (i = 1; i <= days; i++) { var di = T.iso(new Date(first.getFullYear(), first.getMonth(), i)); if (T.ak(di).qd) hasQ = true; c += ring(di, i); }
     var a = T.ak(T.todayIso), q = a.q || 0, pg = (T.quranPage(T.today) + q - 1) % 604 + 1;
-    var f = T.today; while (!T.isFast(f)) f = T.add(f, 1);
     var hp = T.hifzPage(T.today), il = T.isIlm(T.today) ? T.ilm(T.today) : null, ql = T.qada(), left = ql.filter(function (m) { return !m.by; }).length, madeUp = ql.length - left;
     var canPrev = T.iso(first) > '2026-10-30';
     return hero('الآخرة', '', on, 0, 'من ' + tot, 'الأسبوع ده، ' + jm + ' جماعة', A.head.akhira) + '<div class="sh"><div class="cd" style="padding:6px 10px 10px"><div class="calh"><h2>' + T.MONTHS[first.getMonth()] + '</h2><button data-a="mon:-1"' + (canPrev ? '' : ' disabled') + ' aria-label="الشهر اللي قبله">' + L('back', 2.4) + '</button><button data-a="mon:1"' + (monthOff < 0 ? '' : ' disabled') + ' aria-label="الشهر اللي بعده">' + L('next', 2.4) + '</button><span class="lg"><span style="color:#238C3F">صليت</span>' + (hasQ ? '<span style="color:#17808C">متعوّض</span>' : '') + '<span style="color:#D93A2E">فاتت</span></span></div><div class="cal">' + c + '</div></div>'
       + '<button class="qd press" data-a="page:qada">' + art('rug') + '<span class="m"><b>تعويض الصلوات</b><small>' + (left ? 'لسه ' + left + '، وعوّضت ' + madeUp : madeUp ? 'عوّضت كل اللي فاتك' : 'مفيش صلاة عليك') + '</small></span>' + L('next', 2.4) + '</button>'
       + act('quranW', q ? 'قريت النهارده ' + (q === 1 ? 'صفحة' : q === 2 ? 'صفحتين' : q + ' صفحات') : 'وردك النهارده', 'صفحة ' + pg + '، سورة ' + T.surah(pg).name, 'قريتها', 'quran')
-      + '<div class="g2">' + tile('page:fast', 'lantern', 'الصيام الجاي', T.iso(f) === T.todayIso ? 'النهارده' : dow(T.iso(f)), 'السحور ' + T.fmtT(new Date(T.times(f).fajr - 24e5)) + ' الفجر') + tile('page:quran', 'quran', 'الحفظ', T.surah(hp).name, 'صفحة ' + hp)
+      + '<div class="g2">' + tile('page:quran', 'quran', 'الحفظ', T.surah(hp).name, 'صفحة ' + hp)
       + tile('page:ilm', 'ear', 'علم النهارده', il ? esc(il.tr.name) : 'مفيش', il ? (a.ilm ? 'خلصته' : esc(il.tr.mode.split('،')[0].replace('سماع في المواصلات', 'في الطريق'))) : 'اليوم ده راحة') + '</div></div>';
   }
 

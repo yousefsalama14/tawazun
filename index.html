@@ -1959,7 +1959,6 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
           <li><span class="dot"></span><span><b>يوم البيت:</b> الفطار حوالي 7:30، والغدا بعد الظهر، ووجبة العشا بعد العشاء، أو بعد التمرين على طول. وآخر أكل قبل النوم بساعتين، ويوم التمرين بساعة ونص.</span></li>
           <li><span class="dot"></span><span><b>يوم المكتب:</b> الفطار 6 قبل ما تنزل، وغدا خفيف معاك في الشغل بعد الظهر، والوجبة الكبيرة (العشا) بعد ما توصل وتصلي، من 7 لـ 7:30.</span></li>
           <li><span class="dot"></span><span><b>الجمعة والسبت:</b> سناك خفيف 7:30 قبل العجلة، والفطار بعدها حوالي 9، والغدا بعد الجمعة أو الظهر، ووجبة العشا بعد العشاء.</span></li>
-          <li><span class="dot"></span><span><b>يوم الصيام، الخميس:</b> السحور قبل الفجر، والفطار مع المغرب، ووجبة بروتين بعد التمرين.</span></li>
         </ul>
       </div></details>
 
@@ -2036,7 +2035,6 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
             <li><span class="m-time">بعد المغرب</span><div class="m-body"><b>سناك قبل التمرين</b><span>نص رمانة</span></div><span class="m-g none">—</span></li>
             <li><span class="m-time">بعد التمرين</span><div class="m-body"><b>عشا بعد التمرين</b><span>علبة تونة، وسلطة، ورغيف، وعلبة زبادي يوناني</span></div><span class="m-g">36 جم</span></li>
           </ol>
-          <p class="small muted">من 19 نوفمبر الخميس صيام: الفطار ده بيبقى السحور قبل الفجر، والغدا بيبقى الفطار مع المغرب، والسناك بيتشال.</p>
         </div>
 
         <div class="stack" data-pane-group="day" data-pane-value="5" hidden>
@@ -2616,6 +2614,7 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
   // a workout missed in the last 3 days moves onto the nearest later day that has the other kind (strength on a bike day, or the reverse),
   // so the day becomes strength + bike. One make-up a day, never on an office day, and it is dropped after 3 days.
   function makeupFor(iso) {
+    return null;   // 30 Dec: a fresh start, missed workouts are no longer moved onto later days
     var t0 = parseIso(iso);
     if (iso < PLAN_START || planDayOf(t0) > PLAN_DAYS || dayType(t0.getDay()) === 'office' || isInbodyDay(t0)) return null;
     var base = baseWorkout(t0);
@@ -2829,7 +2828,8 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
   function bedDate(dt) { var b = (bedFor(isoDate(dt)) || '9:30').split(':'); return at(dt, bedHour(b[0]), +b[1]); }
   function isAngularDay(dt) { var d = dt.getDay(); return isoDate(dt) >= ANG_START && (d === 6 || d === 0 || d === 3); }
   function isEnglishDay(dt) { var d = dt.getDay(); return isoDate(dt) >= ENG_START && d !== 0 && d !== 5; }
-  function isFastDay(dt) { return isoDate(dt) >= FAST_START && dt.getDay() === 4; }
+  var FAST_PAUSE = '2026-12-30';
+  function isFastDay(dt) { return isoDate(dt) >= FAST_START && isoDate(dt) < FAST_PAUSE && dt.getDay() === 4; }
   function isDarsDay(dt) { return dt.getDay() === 0 && isoDate(dt) >= DARS_START; }
   var MULK_START = '2026-11-02';   // سورة الملك: حفظ 3 مرات في الأسبوع، وقراءتها كل ليلة قبل النوم
   var MULK_PARTS = ['الآيات 1 لـ 10', 'الآيات 11 لـ 20', 'الآيات 21 لـ 30', 'الآيات 1 لـ 15، مراجعة', 'الآيات 16 لـ 30، مراجعة', 'السورة كلها من الحفظ'];
@@ -2966,6 +2966,7 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
   // a hifz page or an ilm lesson missed in the last 3 days shows up as a make-up item on the nearest later day that is not an office day.
   // It is a reminder only: it never touches the percentages or the points.
   function lessonMakeups(iso) {
+    return [];   // 30 Dec: a fresh start, missed lessons are no longer carried over
     var out = [], t0 = parseIso(iso);
     if (iso < todayIso || dayType(t0.getDay()) === 'office') return out;
     for (var back = 3; back >= 1; back--) {
@@ -2983,18 +2984,19 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
   }
   function timeline(dt) {
     var p = planFor(dt), T = PT.forDate(dt), iso = p.iso, dow = p.dow, out = [];
+    var LT = phaseOn() && iso >= PH_START, LV = lvl();   // the lightened routine: only the basics and the steps already added
     var office = p.type === 'office', fri = dow === 5, sat = dow === 6, home = p.type === 'home';
     var fast = isFastDay(dt);
     function add(when, ic, t, s, tone, url, k) { out.push({ at: when, ic: ic, t: t, s: s || '', tone: tone || '', url: url || '', k: k || '' }); }
-    var w = workoutText(p), ilm = isIlmDay(dt) ? ilmFor(dt) : null, M = ((typeof VAR !== 'undefined' && VAR[weekVariant(iso)]) || { meals: MEALS }).meals[dow] || { snacks: [] };
+    var w = LT && LV < 7 ? null : workoutText(p), ilm = !LT && isIlmDay(dt) ? ilmFor(dt) : null, M = ((typeof VAR !== 'undefined' && VAR[weekVariant(iso)]) || { meals: MEALS }).meals[dow] || { snacks: [] };
     add(fast ? addMin(T.fajr, -45) : T.fajr, 'alarm', 'صحيان', fast ? 'قبل الفجر بـ 45 دقيقة عشان السحور.' : 'مع أذان الفجر. والإقامة بعده بحوالي 20 دقيقة.');
     if (fast) add(addMin(T.fajr, -40), 'plate', 'السحور', (M.breakfast ? M.breakfast + '، وتمرة، و3 كوبايات مية.' : 'بيض أو فول أو جبنة، وتمرة، و3 كوبايات مية.') + ' وانوي الصيام.', 'gold');
     add(T.fajr, 'mosque', 'الفجر جماعة', 'سنة الفجر في البيت، وبعدين المسجد.', 'gold');
-    add(addMin(T.fajr, 35), 'book', 'أذكار الصباح، وصفحة القرآن', 'صفحة ' + quranPageOn(dt) + '، سورة ' + surahOfPage(quranPageOn(dt)).name + '.', 'gold');
+    add(addMin(T.fajr, 35), 'book', LT && LV < 6 ? 'أذكار الصباح' : 'أذكار الصباح، وصفحة القرآن', LT && LV < 6 ? 'بعد الصلاة على طول.' : 'صفحة ' + quranPageOn(dt) + '، سورة ' + surahOfPage(quranPageOn(dt)).name + '.', 'gold');
     var duhaFrom = addMin(T.sunrise, 15);
     var mkList = lessonMakeups(iso), hifzMk = mkList.some(function (m) { return m.kind === 'hifz'; });
     var napEnd0 = napEndFor(dt, p.type), napEnd = napEnd0, napShift = 0;
-    var napAt = addMin(T.fajr, (office && (isHifzDay(dt) || hifzMk)) ? 65 : 45);
+    var napAt = addMin(T.fajr, (office && ((!LT && isHifzDay(dt)) || hifzMk)) ? 65 : 45);
     // today: the nap starts when the fajr, adhkar and wird really ended (now), and keeps its planned length, so it wakes later
     if (iso === todayIso && Date.now() > napAt.getTime()) {
       var napDur = napEnd0 - napAt, inWin = Date.now() <= napEnd0.getTime();
@@ -3003,12 +3005,12 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
     }
     // hifz takes longer than a quarter of an hour, so it goes after waking up (office days keep it before the nap)
     var hifzAt = office ? addMin(T.fajr, 50) : napEnd;
-    if (isHifzDay(dt)) { var hp = hifzPageFor(dt); add(hifzAt, 'bookmark', 'حفظ صفحة ' + hp + '، سورة ' + surahOfPage(hp).name, 'اقراها كذا مرة، وسمّعها لنفسك، وراجعها في السنن.', 'gold', 'https://quran.com/' + surahOfPage(hp).n); }
+    if ((!LT && isHifzDay(dt))) { var hp = hifzPageFor(dt); add(hifzAt, 'bookmark', 'حفظ صفحة ' + hp + '، سورة ' + surahOfPage(hp).name, 'اقراها كذا مرة، وسمّعها لنفسك، وراجعها في السنن.', 'gold', 'https://quran.com/' + surahOfPage(hp).n); }
     if (napEnd - napAt >= 10 * 60000) add(napAt, 'moon', 'نومة بعد الفجر لحد ' + fmtT(napEnd), (napShift ? 'بدأت من ' + fmtT(napAt) + ' بعد ما خلصت الفجر والأذكار والورد، وطولها زي ما هو. ' : '') + 'حط منبه ' + fmtT(napEnd) + (office ? '، والفطار بعدها على طول.' : '.') + ' كده نومك يوصل 7 ساعات على الأقل.', 'blue');
     if (office) {
       add(at(dt, 6, 0), 'plate', 'فطار قبل ما تنزل', M.breakfast ? M.breakfast + '.' : 'بروتين: بيض أو جبنة أو فول.');
       if (duhaFrom <= at(dt, 6, 25)) add(duhaFrom, 'sun', 'الضحى قبل ما تنزل', 'ركعتين على الأقل.', 'gold');
-      add(at(dt, 6, 30), 'bus', 'المواصلات، وانت رايح', 'ورد السماع: نص ساعة قرآن بصوت سعد الغامدي' + (isEnglishDay(dt) ? '، وبعدها 45 دقيقة سماع إنجليزي.' : '.'), '', 'https://quran.com/reciters/13');
+      add(at(dt, 6, 30), 'bus', 'المواصلات، وانت رايح', LT ? 'اسمع قرآن لو حابب' + '.' : 'ورد السماع: نص ساعة قرآن بصوت سعد الغامدي' + (((!LT || LV >= 9) && isEnglishDay(dt)) ? '، وبعدها 45 دقيقة سماع إنجليزي.' : '.'), '', 'https://quran.com/reciters/13');
       if (duhaFrom > at(dt, 6, 25)) add(at(dt, 10, 0), 'sun', 'الضحى في الشغل', 'ركعتين في أي وقت قبل الظهر بربع ساعة.', 'gold');
     } else {
       if ((sat || fri) && w) {
@@ -3016,10 +3018,10 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
         add(w.t.indexOf('والعجلة') > 0 ? at(dt, 9, 10) : at(dt, 8, 50), 'plate', 'الفطار بعد التمرين', M.breakfast ? M.breakfast + '.' : 'بروتين في الفطار.');
       } else add(at(dt, 7, 30), 'plate', fast ? 'صايم، من غير فطار' : 'فطار', fast ? 'خليك قريب من المية بعد المغرب.' : (M.breakfast ? M.breakfast + '.' : 'بروتين في الفطار.'));
       if ((sat || fri) && w) add(at(dt, 8, 0), w.t.indexOf('عجلة') === 0 ? 'bike' : 'dumbbell', w.t, w.s);
-      if (isAngularDay(dt)) add(sat ? at(dt, 9, 30) : at(dt, 8, 0), 'code', 'Angular: ' + ANG_PLAN[dow], 'من تاب التطوير، وكمّل في شات Angular.');
+      if (((!LT || LV >= 8) && isAngularDay(dt))) add(sat ? at(dt, 9, 30) : at(dt, 8, 0), 'code', 'Angular: ' + ANG_PLAN[dow], 'من تاب التطوير، وكمّل في شات Angular.');
       if (ilm && home && ilm.key !== 'dars') add(at(dt, 9, 0), 'book', 'العلم: ' + ilm.title, ilm.tr.mins + '، ' + ilm.tr.mode + '.', 'gold');
       add(sat ? at(dt, 9, 0) : at(dt, 9, 30), 'sun', 'الضحى', 'ركعتين على الأقل.', 'gold');
-      if (sat && isEnglishDay(dt)) add(at(dt, 11, 0), 'chat', 'English: ' + ENG_PLAN[6], 'من تاب التطوير.');
+      if (sat && ((!LT || LV >= 9) && isEnglishDay(dt))) add(at(dt, 11, 0), 'chat', 'English: ' + ENG_PLAN[6], 'من تاب التطوير.');
       if (fri) { add(at(dt, 10, 30), 'drop', 'غسل الجمعة، وسورة الكهف', 'وكتّر من الصلاة على النبي ﷺ.', 'gold'); add(addMin(T.dhuhr, -40), 'mosque', 'التبكير للجمعة', 'كل ما تبكّر أحسن.', 'gold'); }
       if (home) add(at(dt, 10, 0), 'work', 'الشغل', '');
     }
@@ -3035,7 +3037,7 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
     if (sat && ilm) add(addMin(T.asr, 30), 'book', 'العلم: ' + ilm.title, ilm.tr.mins + '.', 'gold');
     if (offLate) add(at(dt, 18, 30), 'mosque', offJam ? 'المغرب والعشاء، جمع تأخير' : 'المغرب، والعشاء بعده', offJam ? 'أول ما توصل: المغرب وبعده العشاء، والسنة بعدهم. وروتين الرقبة.' : 'لو وصلت قبل العشاء صلّي المغرب على طول، ولو العشاء دخل صلّيهم جمع تأخير. والسنة بعدهم.', 'gold');
     else add(T.maghrib, fast ? 'plate' : 'mosque', fast ? 'المغرب، والفطار' : 'المغرب', fast ? 'تمر ومية، وبعد الصلاة: ' + (M.lunch ? M.lunch + '.' : 'الأكل.') : (office ? 'لو لسه في الطريق، صلّيه أول ما توصل قبل العشا. ' : '') + 'والسنة بعده.', 'gold');
-    var darsDay = isDarsDay(dt);
+    var darsDay = !LT && isDarsDay(dt);
     if (!offLate && (!darsDay || !w)) add(T.isha, 'mosque', 'العشاء جماعة', 'والسنة بعده، وروتين الرقبة.', 'gold');
     if (darsDay && w) { add(addMin(T.maghrib, 15), w.t.indexOf('عجلة') === 0 ? 'bike' : 'dumbbell', w.t, 'بعد سنة المغرب على طول. ' + w.s); add(T.isha, 'mosque', 'العشاء جماعة', 'والسنة بعده، وروتين الرقبة.', 'gold'); }
     if (darsDay) add(addMin(T.isha, 20), 'mosque', 'درس المسجد', 'بعد العشاء، حوالي ساعة. ده علم النهارده.', 'gold');
@@ -3045,7 +3047,7 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
     if (inb) add(at(dt, 20, 0), 'scale', 'قياس الـ InBody', 'في نفس الصيدلية وعلى نفس الجهاز. من غير تمرين النهارده، ومن غير أكل تقيل قبله بـ 3 ساعات. وابعتلي صورة الورقة.');
     add(inb ? at(dt, 20, 20) : offLate ? at(dt, 19, 15) : darsDay ? addMin(T.maghrib, nw ? 15 + workoutMins(p) + 10 : 30) : addMin(T.isha, nw ? 15 + workoutMins(p) + 10 : 45), 'plate', 'وجبة العشا', (M.dinner ? M.dinner + '. ' : 'بروتين. ') +
       (inb ? 'خفيفة، والنهارده بس بعد القياس.' : darsDay ? 'قبل العشاء والدرس' + (nw ? '، بعد التمرين على طول.' : '.') : nw ? 'بعد التمرين على طول، والمطبخ يقفل بعدها.' : 'وقبل النوم بساعتين على الأقل.'));
-    if (isEnglishDay(dt) && (dow === 3 || dow === 4)) add(at(dt, 20, 30), 'chat', 'English: ' + ENG_PLAN[dow], 'من تاب التطوير.');
+    if (((!LT || LV >= 9) && isEnglishDay(dt)) && (dow === 3 || dow === 4)) add(at(dt, 20, 30), 'chat', 'English: ' + ENG_PLAN[dow], 'من تاب التطوير.');
     mkList.forEach(function (mk) {
       if (mk.kind === 'hifz') add(hifzAt, 'bookmark', mk.t, 'فاتتك ' + mkWhen(mk.from) + '. اقراها كذا مرة وسمّعها لنفسك. وده تذكير بس، من غير نقط.', 'gold');
       else if (mk.kind === 'ang') add(dt.getDay() === 6 ? at(dt, 9, 30) : at(dt, 8, 0), 'code', mk.t, 'فاتك ' + mkWhen(mk.from) + '. من تاب التطوير. وده تذكير بس، من غير نقط.', '');
@@ -3053,8 +3055,8 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
       else add(addMin(T.asr, 30), 'book', mk.t, (mk.mins ? mk.mins + '. ' : '') + 'فاتك ' + mkWhen(mk.from) + '. وده تذكير بس، من غير نقط.', 'gold');
     });
     var bed = bedDate(dt), tomorrow = planFor(addDays(dt, 1));
-    if (iso >= HOLD_START) add(addMin(bed, -70), 'today', 'سجّل يومك، دقيقتين', 'المية والخطوات والأكل والتمرين. من غير تسجيل مفيش حصيلة حقيقية.');
-    if (isMulkDay(dt)) add(addMin(bed, -50), 'bookmark', 'حفظ سورة الملك', mulkPortion(dt) + '. اقراها كذا مرة وسمّعها لنفسك، وهي نفسها اللي هتقراها قبل النوم.', 'gold', 'https://quran.com/67');
+    if (iso >= HOLD_START) add(addMin(bed, -70), 'today', 'سجّل يومك، دقيقتين', LT ? 'الصلوات والأذكار والأكل والمية والرقبة.' : 'المية والخطوات والأكل والتمرين. من غير تسجيل مفيش حصيلة حقيقية.');
+    if ((!LT && isMulkDay(dt))) add(addMin(bed, -50), 'bookmark', 'حفظ سورة الملك', mulkPortion(dt) + '. اقراها كذا مرة وسمّعها لنفسك، وهي نفسها اللي هتقراها قبل النوم.', 'gold', 'https://quran.com/67');
     add(addMin(bed, -30), 'moon', 'الوتر وأذكار النوم', iso >= MULK_START ? 'وبعدها سورة الملك قبل ما تنام مباشرة. النبي ﷺ كان لا ينام حتى يقرأ «الم تنزيل» و«تبارك الذي بيده الملك» (رواه الترمذي، وصححه الألباني). والموبايل بعيد.' : 'والموبايل بعيد.', 'gold', iso >= MULK_START ? 'https://quran.com/67' : '');
     add(bed, 'moon', 'نوم', isFastDay(addDays(dt, 1)) ? 'بكره صيام، والسحور قبل الفجر.' : (tomorrow.type === 'office' ? 'بكره مكتب.' : 'عشان تصحى للفجر.'), 'blue');
     if (napShift > 0) out.forEach(function (it) { if (it.ic !== 'mosque' && it.ic !== 'moon' && it.ic !== 'alarm' && it.at >= napEnd0 && it.at < napEnd) it.at = new Date(it.at.getTime() + napShift); });
@@ -3083,6 +3085,15 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
         MEAL_AT[iso + ':' + best.i] = it.at;
         if (best.log) it.s = best.log.h === 's' ? 'ما كلتهاش.' : 'كلتها: ' + listText(best.log.it) + '، ' + fmtNum(Math.round(sumK(best.log.it))) + ' سعرة.';
         else if (best.changed) it.s = it.s.replace(best.d, listText(adjItems(best)));
+      });
+    }
+    if (LT) {
+      out = out.filter(function (it) { return !(it.ic === 'sun' && /^الضحى/.test(it.t)) && it.ic !== 'rest'; });
+      out.forEach(function (it) {
+        if (it.ic !== 'mosque') return;
+        var nk = it.at.getTime() === T.dhuhr.getTime() || (dNeckT(iso) >= 2 && /^(العشاء|المغرب،? والعشاء|المغرب، والعشاء)/.test(it.t));
+        it.s = it.s.replace(/،? ?وروتين الرقبة/g, '').replace(/ ?وبعدها روتين الرقبة، وكوبايتين مية\./, '').replace(/،? ?وكوبايتين مية/, '').replace(/\s+\./g, '.').trim();
+        if (nk) it.s += (it.s && !/[.]$/.test(it.s) ? '. ' : ' ') + 'وبعدها روتين الرقبة.';
       });
     }
     out.sort(function (a, b) { return a.at - b.at; });
@@ -6550,6 +6561,7 @@ function renderScores(iso) {
   function renderFastPane() {
     var box = $('ak-fast');
     box.textContent = '';
+    if (isoDate(addDays(today, 6)) >= FAST_PAUSE) { var fc = Object.keys(akMap).filter(function (iso) { return akMap[iso].fast; }).length; box.appendChild(h('p', 'note gold', 'الصيام متوقف دلوقتي.' + (fc ? ' والأيام اللي صمتها قبل كده محفوظة: ' + fc + '.' : ''))); return; }
     var dt = today;
     while (!isFastDay(dt)) dt = addDays(dt, 1);
     var isToday = isoDate(dt) === todayIso, T = PT.forDate(dt);

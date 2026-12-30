@@ -75,6 +75,12 @@
     }
     return out.sort(function (a, b) { return a.o - b.o; });
   }
+  var AK_RE = /^(أذكار|الوتر|السنن|الضحى|الورد|العلم|درس المسجد|حفظ|الكهف|الصدقة|الصيام|سماع)/;
+  function secH(name, n, col) { return '<div class="sec ' + col + '"><b>' + name + '</b>' + (n ? '<span>فاضل ' + n + '</span>' : '') + '</div>'; }
+  function grouped(list) {
+    var a = list.filter(function (r) { return AK_RE.test(r.raw || r.l); }), d = list.filter(function (r) { return a.indexOf(r) < 0; });
+    return (a.length ? secH('الآخرة', a.length, 'ak') + '<div class="rows">' + a.map(rowH).join('') + '</div>' : '') + (d.length ? secH('الدنيا', d.length, 'du') + '<div class="rows">' + d.map(rowH).join('') + '</div>' : '');
+  }
   function rowH(r) {
     return '<div class="row' + (r.on ? ' done' : '') + '"><button class="b" data-a="' + esc(r.tap || r.a) + '"' + (r.tap ? '' : ' tabindex="-1" aria-hidden="true"') + '>' + art(r.ic) + '<span class="t">' + esc(r.l) + '</span><span class="v">' + esc(r.v) + '</span></button><button class="c" data-a="' + esc(r.a) + '" aria-pressed="' + r.on + '" aria-label="' + esc((r.add ? 'زوّد كوباية مية' : r.l) + (r.on ? '، خلص' : '')) + '">' + (r.add ? '<span class="add">' + L('plus', 2.6) + '</span>' : '<span class="o ' + (r.on ? 'j' : '') + '">' + (r.on ? L('tick', 2.8) : '') + '</span>') + '</button></div>';
   }
@@ -105,7 +111,7 @@
     if (!T.ready()) { put(M.querySelector('#h4'), '<div class="rows"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>'); return; }
     var R = rows(iso), todo = R.filter(function (r) { return !r.on && !(neck && r.raw === 'رقبة'); }), done = R.filter(function (r) { return r.on; });
     var allDone = !todo.length && !na && T.isNew(iso) && PR.every(function (k) { return pst(iso, k).c; });
-    put(M.querySelector('#h4'), '<div class="rows">' + todo.map(rowH).join('') + '</div>' + (allDone ? '<div class="note">' + (T.base(iso).left ? 'خلصت كل اللي عليك.' : 'اليوم اتقفل، ربنا يتقبّل.') + '</div>' : '') + (done.length ? '<button class="fold" data-a="fold" aria-expanded="' + open + '">خلصت ' + done.length + L('down', 2.6) + '</button>' + (open ? '<div class="rows" style="margin-top:0">' + done.map(rowH).join('') + '</div>' : '') : ''));
+    put(M.querySelector('#h4'), grouped(todo) + (allDone ? '<div class="note">' + (T.base(iso).left ? 'خلصت كل اللي عليك.' : 'اليوم اتقفل، ربنا يتقبّل.') + '</div>' : '') + (done.length ? '<button class="fold" data-a="fold" aria-expanded="' + open + '">خلصت ' + done.length + L('down', 2.6) + '</button>' + (open ? '<div class="rows" style="margin-top:0">' + done.map(rowH).join('') + '</div>' : '') : ''));
   }
 
   /* ---------- الآخرة ---------- */

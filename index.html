@@ -2872,7 +2872,7 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
     dars: { name: 'درس المسجد', by: '', kind: 'ديني', mode: 'في المسجد بعد العشاء، حوالي ساعة', unit: '', free: true, hint: 'ده علم يوم الحد.' }
   };
   var ILM_BY_DOW = { 0: 'riyad', 1: 'sira', 2: 'daheeh', 3: 'atomic', 4: 'fiqh', 5: 'khutba', 6: 'tafsir' };
-  var settings = { quranStart: 338, ilm: { sira: 1, riyad: 1, atomic: 1, fiqh: 1 }, dev: { angular: 6, englishPhase: 2, englishLesson: 1 }, hifz: { page: 446, dir: 1 }, myFoods: [], phase: 1, lvl: 0, lvlSince: '2026-12-16', lvlDir: 0 };
+  var settings = { quranStart: 338, ilm: { sira: 1, riyad: 1, atomic: 1, fiqh: 1 }, dev: { angular: 6, englishPhase: 2, englishLesson: 1 }, hifz: { page: 446, dir: 1 }, myFoods: [], phase: 1, lvl: 0, lvlSince: '2026-12-16', lvlDir: 0, lvlA: 0, lvlD: 0, lvlSinceA: '2026-12-16', lvlSinceD: '2026-12-16', lvlDirA: 0, lvlDirD: 0 };
   try { var ss0 = JSON.parse(store.get('settings') || 'null'); if (ss0 && typeof ss0 === 'object') mergeSettings(ss0); } catch (e) {}
   function mergeSettings(o) {
     if (typeof o.kcal === 'number' && o.kcal >= 1200 && o.kcal <= 3000) settings.kcal = Math.round(o.kcal);
@@ -2880,6 +2880,22 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
     if (typeof o.lvl === 'number' && o.lvl >= 0 && o.lvl <= 9) settings.lvl = Math.round(o.lvl);
     if (typeof o.lvlSince === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(o.lvlSince)) settings.lvlSince = o.lvlSince;
     if (o.lvlDir === -1 || o.lvlDir === 0 || o.lvlDir === 1) settings.lvlDir = o.lvlDir;
+    /* two independent ladders (الآخرة and الدنيا). An older save has only the single lvl: split it once, never delete it */
+    var DK = /^\d{4}-\d{2}-\d{2}$/;
+    if (typeof o.lvlD === 'number' || typeof o.lvlA === 'number') {
+      if (typeof o.lvlA === 'number' && o.lvlA >= 0 && o.lvlA <= 5) settings.lvlA = Math.round(o.lvlA);
+      if (typeof o.lvlD === 'number' && o.lvlD >= 0 && o.lvlD <= 8) settings.lvlD = Math.round(o.lvlD);
+      if (typeof o.lvlSinceA === 'string' && DK.test(o.lvlSinceA)) settings.lvlSinceA = o.lvlSinceA;
+      if (typeof o.lvlSinceD === 'string' && DK.test(o.lvlSinceD)) settings.lvlSinceD = o.lvlSinceD;
+      if (o.lvlDirA === -1 || o.lvlDirA === 0 || o.lvlDirA === 1) settings.lvlDirA = o.lvlDirA;
+      if (o.lvlDirD === -1 || o.lvlDirD === 0 || o.lvlDirD === 1) settings.lvlDirD = o.lvlDirD;
+    } else if (typeof o.lvl === 'number') {
+      var L0 = settings.lvl;
+      settings.lvlD = L0 - (L0 >= 6 ? 1 : 0);
+      settings.lvlA = L0 >= 6 ? 2 : 0;
+      settings.lvlSinceA = settings.lvlSinceD = settings.lvlSince;
+      settings.lvlDirA = settings.lvlDirD = 0;
+    }
     if (typeof o.quranStart === 'number') settings.quranStart = o.quranStart;
     if (o.ilm) Object.keys(o.ilm).forEach(function (k) { if (typeof o.ilm[k] === 'number') settings.ilm[k] = o.ilm[k]; });
     if (o.dev) Object.keys(o.dev).forEach(function (k) { if (typeof o.dev[k] === 'number') settings.dev[k] = o.dev[k]; });
@@ -2984,7 +3000,7 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
   }
   function timeline(dt) {
     var p = planFor(dt), T = PT.forDate(dt), iso = p.iso, dow = p.dow, out = [];
-    var LT = phaseOn() && iso >= PH_START, LV = lvl();   // the lightened routine: only the basics and the steps already added
+    var LT = phaseOn() && iso >= PH_START, LV = lvlD() + 1, LQ = lvlA();   // the lightened routine: only the basics and the steps already added
     var office = p.type === 'office', fri = dow === 5, sat = dow === 6, home = p.type === 'home';
     var fast = isFastDay(dt);
     function add(when, ic, t, s, tone, url, k) { out.push({ at: when, ic: ic, t: t, s: s || '', tone: tone || '', url: url || '', k: k || '' }); }
@@ -2992,7 +3008,7 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
     add(fast ? addMin(T.fajr, -45) : T.fajr, 'alarm', 'صحيان', fast ? 'قبل الفجر بـ 45 دقيقة عشان السحور.' : 'مع أذان الفجر. والإقامة بعده بحوالي 20 دقيقة.');
     if (fast) add(addMin(T.fajr, -40), 'plate', 'السحور', (M.breakfast ? M.breakfast + '، وتمرة، و3 كوبايات مية.' : 'بيض أو فول أو جبنة، وتمرة، و3 كوبايات مية.') + ' وانوي الصيام.', 'gold');
     add(T.fajr, 'mosque', 'الفجر جماعة', 'سنة الفجر في البيت، وبعدين المسجد.', 'gold');
-    add(addMin(T.fajr, 35), 'book', LT && LV < 6 ? 'أذكار الصباح' : 'أذكار الصباح، وصفحة القرآن', LT && LV < 6 ? 'بعد الصلاة على طول.' : 'صفحة ' + quranPageOn(dt) + '، سورة ' + surahOfPage(quranPageOn(dt)).name + '.', 'gold');
+    add(addMin(T.fajr, 35), 'book', LT && LQ < 2 ? 'أذكار الصباح' : 'أذكار الصباح، وصفحة القرآن', LT && LQ < 2 ? 'بعد الصلاة على طول.' : 'صفحة ' + quranPageOn(dt) + '، سورة ' + surahOfPage(quranPageOn(dt)).name + '.', 'gold');
     var duhaFrom = addMin(T.sunrise, 15);
     var mkList = lessonMakeups(iso), hifzMk = mkList.some(function (m) { return m.kind === 'hifz'; });
     var napEnd0 = napEndFor(dt, p.type), napEnd = napEnd0, napShift = 0;
@@ -3454,22 +3470,30 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
   var BASE_LBL = ['أذكار الصبح', 'أذكار المسا', 'الوتر', 'رقبة', 'مية'];
   var BASE_WATER = 5, PH_START = '2026-12-16', ENG = { d: false, s: false };
   function dflag(id) { return function (iso) { return !!(days[iso] || {})[id]; }; }
-  var LADDER = [
+  function sunDone(iso) { var a = akMap[iso] || {}; return sunRak(a.s, iso) === sunMax(iso); }
+  /* two ladders that move on their own: the first item of الآخرة is السنن */
+  var LADDER_A = [
+    { t: 'السنن الرواتب', lbl: ['السنن'], ok: sunDone },
+    { t: 'صفحة قرآن', lbl: ['الورد'], ok: function (iso) { return ((akMap[iso] || {}).q || 0) >= 1; } },
+    { t: 'الضحى', lbl: ['الضحى'], ok: function (iso) { return !!(akMap[iso] || {}).duha; } },
+    { t: 'درس العلم', lbl: ['العلم', 'درس المسجد'], ok: function (iso) { return !isIlmDay(parseIso(iso)) || !!(akMap[iso] || {}).ilm; } },
+    { t: 'سورة الكهف يوم الجمعة', lbl: ['الكهف'], ok: function (iso) { return parseIso(iso).getDay() !== 5 || !!(akMap[iso] || {}).kahf; } }
+  ];
+  var LADDER_D = [
     { t: 'وجبة تانية مظبوطة', ok: function (iso) { return mealsOk(iso) >= 2; } },
     { t: 'روتين الرقبة مرتين', ok: function (iso) { return (neckMap[iso] || 0) >= 2; } },
     { t: 'مشي 10 دقايق', lbl: ['خطوات'], ok: function (iso) { return (stepsMap[iso] || 0) >= 1000 || !!(days[iso] || {})['c-steps']; } },
     { t: 'قفل المطبخ', lbl: ['المطبخ'], ok: dflag('c-kitchen') },
     { t: 'القيام كل ساعة', lbl: ['قيام'], ok: dflag('c-hourly') },
-    { t: 'صفحة قرآن', lbl: ['الورد'], ok: function (iso) { return ((akMap[iso] || {}).q || 0) >= 1; } },
     { t: 'تمرين النهارده', lbl: ['راحة', 'تقوية', 'عجلة'], ok: function (iso) { return planFor(parseIso(iso)).workout === 'office' || !!(days[iso] || {})['c-train']; } },
     { t: 'Angular', lbl: ['Angular'], ok: dflag('c-angular') },
     { t: 'English', lbl: ['English'], ok: dflag('c-english') }
   ];
   function phaseOn() { return settings.phase === 1; }
-  function dNeckT(iso) { return phaseOn() ? (lvl() >= 2 ? Math.min(2, neckT(iso)) : 1) : neckT(iso); }
+  function dNeckT(iso) { return phaseOn() ? (lvlD() >= 2 ? Math.min(2, neckT(iso)) : 1) : neckT(iso); }
   function dWaterT(iso) { return phaseOn() ? Math.min(BASE_WATER, waterT(iso)) : waterT(iso); }
-  var MISS_LVL = { 'c-steps': 2, 'c-kitchen': 3, 'c-hourly': 4, 'c-train': 6, 'c-angular': 7, 'c-english': 8 };
-  function missOk(id) { if (!phaseOn() || id === 'c-neck') return true; return MISS_LVL[id] !== undefined && lvl() > MISS_LVL[id]; }
+  var MISS_LVL = { 'c-steps': 2, 'c-kitchen': 3, 'c-hourly': 4, 'c-train': 5, 'c-angular': 6, 'c-english': 7 };
+  function missOk(id) { if (!phaseOn() || id === 'c-neck') return true; return MISS_LVL[id] !== undefined && lvlD() > MISS_LVL[id]; }
   function phasePlan() {
     var on = phaseOn(), g = $('week-goals');
     if (!g) return;
@@ -3484,37 +3508,42 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
       if (/^(مراحل الدنيا والآخرة|التطور أسبوع بأسبوع)$/.test(sm.textContent.trim())) sm.parentNode.hidden = on;
     });
   }
-  function lvl() { return Math.max(0, Math.min(LADDER.length, settings.lvl | 0)); }
+  function lvlA() { return Math.max(0, Math.min(LADDER_A.length, settings.lvlA | 0)); }
+  function lvlD() { return Math.max(0, Math.min(LADDER_D.length, settings.lvlD | 0)); }
   function lblShown(l) {
     l = l || '';
+    var ok = false;
     if (BASE_LBL.indexOf(l) >= 0) return true;
-    for (var i = 0; i < lvl(); i++) { var ls = LADDER[i].lbl || []; for (var j = 0; j < ls.length; j++) if (l.indexOf(ls[j]) === 0) return true; }
+    [[LADDER_A, lvlA()], [LADDER_D, lvlD()]].forEach(function (z) { for (var i = 0; i < z[1]; i++) { var ls = z[0][i].lbl || []; for (var j = 0; j < ls.length; j++) if (l.indexOf(ls[j]) === 0) ok = true; } });
+    return ok;
     return false;
   }
   function mealsOk(iso) {
     var f = foodMap[iso] || {};
     return Object.keys(f.m || {}).filter(function (k) { var x = f.m[k]; return x && (x.h === 'p' || x.h === 'a'); }).length;
   }
-  function baseState(iso, L) {
-    L = L === undefined ? lvl() : L;
+  function baseState(iso, LA, LD) {
+    LA = LA === undefined ? lvlA() : LA; LD = LD === undefined ? lvlD() : LD;
     var a = akMap[iso] || {}, p = a.p || {}, adh = a.adh || {}, jm = PR.filter(function (k) { return p[k] === 2; }).length;
     var items = [
-      { t: 'الصلوات الخمس جماعة', v: jm + ' من 5', ok: jm === 5 },
-      { t: 'أذكار الصبح', ok: !!adh.m },
-      { t: 'أذكار المسا', ok: !!adh.e },
-      { t: 'الوتر', ok: !!a.witr },
-      { t: 'روتين رقبة مرة', ok: (neckMap[iso] || 0) >= 1 },
-      { t: 'وجبة مظبوطة', ok: mealsOk(iso) >= 1 },
-      { t: 'المية', v: Math.min(BASE_WATER, waterMap[iso] || 0) + ' من ' + BASE_WATER, ok: (waterMap[iso] || 0) >= BASE_WATER }
+      { g: 'a', t: 'الصلوات الخمس جماعة', v: jm + ' من 5', ok: jm === 5 },
+      { g: 'a', t: 'أذكار الصبح', ok: !!adh.m },
+      { g: 'a', t: 'أذكار المسا', ok: !!adh.e },
+      { g: 'a', t: 'الوتر', ok: !!a.witr }
     ];
-    LADDER.slice(0, L).forEach(function (x) { items.push({ t: x.t, ok: !!x.ok(iso) }); });
-    return { items: items, left: items.filter(function (x) { return !x.ok; }).length };
+    LADDER_A.slice(0, LA).forEach(function (x) { items.push({ g: 'a', t: x.t, ok: !!x.ok(iso) }); });
+    items.push({ g: 'd', t: 'روتين رقبة مرة', ok: (neckMap[iso] || 0) >= 1 });
+    items.push({ g: 'd', t: 'وجبة مظبوطة', ok: mealsOk(iso) >= 1 });
+    items.push({ g: 'd', t: 'المية', v: Math.min(BASE_WATER, waterMap[iso] || 0) + ' من ' + BASE_WATER, ok: (waterMap[iso] || 0) >= BASE_WATER });
+    LADDER_D.slice(0, LD).forEach(function (x) { items.push({ g: 'd', t: x.t, ok: !!x.ok(iso) }); });
+    var lA = items.filter(function (x) { return x.g === 'a' && !x.ok; }).length, lD = items.filter(function (x) { return x.g === 'd' && !x.ok; }).length;
+    return { items: items, left: lA + lD, leftA: lA, leftD: lD };
   }
   function baseStreak() {
     var n = 0, dt = today;
-    if (baseState(isoDate(dt), 0).left) dt = addDays(dt, -1);
+    if (baseState(isoDate(dt), 0, 0).left) dt = addDays(dt, -1);
     while (isoDate(dt) >= AK_START && n < 400) {
-      if (!baseState(isoDate(dt), 0).left) n++;
+      if (!baseState(isoDate(dt), 0, 0).left) n++;
       else if (dt.getDay() !== 5) break;
       dt = addDays(dt, -1);
     }
@@ -3523,19 +3552,25 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
   /* the quiet progression: +1 item after 4 closed days in a row, -1 after 2 missed days in a row, Friday is a joker (never counted) */
   function engStep() {
     if (!phaseOn() || !ENG.d || !ENG.s) return;
-    var L = lvl(), since = settings.lvlSince || PH_START, res = [];
-    if (since < PH_START) since = PH_START;
-    for (var dt = parseIso(since); isoDate(dt) < todayIso; dt = addDays(dt, 1)) {
-      if (dt.getDay() === 5) continue;
-      res.push(!baseState(isoDate(dt), L).left);
-    }
-    var n = res.length, nl = L;
-    if (n >= 2 && !res[n - 1] && !res[n - 2]) nl = Math.max(0, L - 1);
-    else if (n >= 4 && res.slice(-4).every(Boolean)) nl = L + 1;
-    if (nl === L) return;
-    settings.lvlDir = nl > L ? 1 : -1;
-    settings.lvl = nl; settings.lvlSince = todayIso;
-    if (nl >= LADDER.length) settings.phase = 0;
+    var changed = false;
+    ['A', 'D'].forEach(function (G) {
+      var a = G === 'A', len = (a ? LADDER_A : LADDER_D).length, L = a ? lvlA() : lvlD(), since = settings['lvlSince' + G] || PH_START, res = [];
+      if (since < PH_START) since = PH_START;
+      for (var dt = parseIso(since); isoDate(dt) < todayIso; dt = addDays(dt, 1)) {
+        if (dt.getDay() === 5) continue;
+        var st = baseState(isoDate(dt), a ? L : lvlA(), a ? lvlD() : L);
+        res.push(!(a ? st.leftA : st.leftD));
+      }
+      var n = res.length, nl = L;
+      if (n >= 2 && !res[n - 1] && !res[n - 2]) nl = Math.max(0, L - 1);
+      else if (n >= 4 && res.slice(-4).every(Boolean)) nl = Math.min(len, L + 1);
+      if (nl === L) return;
+      settings['lvlDir' + G] = nl > L ? 1 : -1;
+      settings['lvl' + G] = nl; settings['lvlSince' + G] = todayIso;
+      changed = true;
+    });
+    if (!changed) return;
+    if (lvlA() >= LADDER_A.length && lvlD() >= LADDER_D.length) settings.phase = 0;
     saveSettings();
   }
   function renderBase(iso) {
@@ -3559,7 +3594,10 @@ body.phase1 #scores,body.phase1 .cg-p,body.phase1 .cg-bar{display:none}
       ul.appendChild(li);
     });
     box.appendChild(ul);
-    if (iso === todayIso && settings.lvlSince === todayIso && settings.lvlDir) box.appendChild(h('p', 'small muted', settings.lvlDir > 0 ? 'اتضافت النهارده: ' + LADDER[lvl() - 1].t : 'رجّعنا خطوة النهارده عشان تثبّت'));
+    [['A', LADDER_A, lvlA(), 'الآخرة'], ['D', LADDER_D, lvlD(), 'الدنيا']].forEach(function (z) {
+      var dr = settings['lvlDir' + z[0]];
+      if (iso === todayIso && settings['lvlSince' + z[0]] === todayIso && dr) box.appendChild(h('p', 'small muted', dr > 0 ? 'اتضافت النهارده في ' + z[3] + ': ' + z[1][z[2] - 1].t : 'رجّعنا خطوة في ' + z[3] + ' عشان تثبّت'));
+    });
     var sk = baseStreak();
     if (sk && !locked) box.appendChild(h('p', 'small muted', 'أيام الأساسيات ورا بعض: ' + sk));
   }
@@ -6002,7 +6040,7 @@ function renderScores(iso) {
     if (dt.getDay() === 5 && !a.kahf) out.push({ k: 'kahf', name: 'سورة الكهف', tag: 'بونص', lines: [AKM.kahf] });
     if (dt.getDay() === 5 && !a.sdq) out.push({ k: 'sdq', name: 'الصدقة', tag: 'بونص', lines: [AKM.sdq] });
     if (isFastDay(dt) && !a.fast) out.push({ k: 'fast', name: 'صيام الخميس', tag: 'بونص', lines: [AKM.fast] });
-    if (phaseOn()) out = out.filter(function (m) { return ['fard', 'jam', 'adh', 'witr'].concat(lvl() >= 6 ? ['wird'] : []).indexOf(m.k) >= 0; });
+    if (phaseOn()) out = out.filter(function (m) { return ['fard', 'jam', 'adh', 'witr'].concat(lvlA() >= 1 ? ['sun'] : [], lvlA() >= 2 ? ['wird'] : [], lvlA() >= 3 ? ['duha'] : [], lvlA() >= 4 ? ['ilm'] : [], lvlA() >= 5 ? ['kahf'] : []).indexOf(m.k) >= 0; });
     return out;
   }
   var DNM = {
@@ -6854,8 +6892,8 @@ function renderScores(iso) {
     if (typeof days === 'undefined' || !isNew(todayIso)) return;
     var r = days[todayIso] || {}, p = planFor(today), seen = store.get('rep-seen') === todayIso;
     var due = {
-      body: phaseOn() ? ((neckMap[todayIso] || 0) < dNeckT(todayIso) || (lvl() >= 7 && p.workout !== 'office' && !r['c-train'])) : ((p.workout !== 'office' && !r['c-train']) || (neckMap[todayIso] || 0) < neckT(todayIso)),
-      dev: phaseOn() ? ((lvl() >= 8 && isAngularDay(today) && !r['c-angular']) || (lvl() >= 9 && isEnglishDay(today) && !r['c-english'])) : ((isAngularDay(today) && !r['c-angular']) || (isEnglishDay(today) && !r['c-english'])),
+      body: phaseOn() ? ((neckMap[todayIso] || 0) < dNeckT(todayIso) || (lvlD() >= 6 && p.workout !== 'office' && !r['c-train'])) : ((p.workout !== 'office' && !r['c-train']) || (neckMap[todayIso] || 0) < neckT(todayIso)),
+      dev: phaseOn() ? ((lvlD() >= 7 && isAngularDay(today) && !r['c-angular']) || (lvlD() >= 8 && isEnglishDay(today) && !r['c-english'])) : ((isAngularDay(today) && !r['c-angular']) || (isEnglishDay(today) && !r['c-english'])),
       progress: today.getDay() === 5 && !seen
     };
     tabs.forEach(function (t) { t.classList.toggle('has-dot', !!due[t.getAttribute('aria-controls')]); }); var av = document.getElementById('tz-av'); if (av) av.classList.toggle('has-dot', !!due.dev);
@@ -8577,7 +8615,7 @@ function renderScores(iso) {
     sel: function () { return selIso; }, setDay: function (i) { selIso = i; renderDay(); },
     PR: PR, prName: prName, times: PT.forDate, prEnd: prEnd, next: function () { return nextPrayer(new Date()); }, fmtT: fmtT, fmtTP: fmtTP, fmtNum: fmtNum, isNew: isNew,
     ak: function (i) { return akMap[i] || {}; }, rec: function (i) { return days[i] || {}; }, water: function (i) { return waterMap[i] || 0; }, neck: function (i) { return neckMap[i] || 0; }, steps: function (i) { return stepsMap[i] || 0; },
-    waterT: dWaterT, neckT: dNeckT, stepT: stepTarget, plan: planFor, base: baseState, hasAny: hasAny, isGood: isGood, points: dayPoints, game: gameState, repWeeks: repWeeks,
+    phase: phaseOn, waterT: dWaterT, neckT: dNeckT, stepT: stepTarget, plan: planFor, base: baseState, hasAny: hasAny, isGood: isGood, points: dayPoints, game: gameState, repWeeks: repWeeks,
     now: function () { return isNew(todayIso) ? nowAction(planFor(today)) : null; },
     missedYest: function () { return !$('yday').hidden; },
     setAk: setAk, setWater: setWater, setNeck: setNeck, toggle: toggleItem, openSteps: openStepsSheet, session: ssOpen, toast: toast,
@@ -8593,7 +8631,7 @@ function renderScores(iso) {
       today: function () { return today; }, iso: isoDate, parse: parseIso, add: addDays, first: fk,
       day: function (iso) { var r = days[iso] || {}; return { p: dayPoints(iso), good: !!isGood(iso), full: !!isFull(iso), w: (waterMap[iso] || 0) >= waterT(iso), t: !!r['c-train'] }; },
       best: function () { var dt = parseIso(fk()), n = 0, b = 0; while (isoDate(dt) <= todayIso) { if (isGood(isoDate(dt))) { n++; if (n > b) b = n; } else n = 0; dt = addDays(dt, 1); } return b; },
-      dueDev: function () { var r = days[todayIso] || {}; return phaseOn() ? ((lvl() >= 8 && isAngularDay(today) && !r['c-angular']) || (lvl() >= 9 && isEnglishDay(today) && !r['c-english'])) : ((isAngularDay(today) && !r['c-angular']) || (isEnglishDay(today) && !r['c-english'])); }
+      dueDev: function () { var r = days[todayIso] || {}; return phaseOn() ? ((lvlD() >= 7 && isAngularDay(today) && !r['c-angular']) || (lvlD() >= 8 && isEnglishDay(today) && !r['c-english'])) : ((isAngularDay(today) && !r['c-angular']) || (isEnglishDay(today) && !r['c-english'])); }
     };
   })(); } catch (e) {}
 })();
